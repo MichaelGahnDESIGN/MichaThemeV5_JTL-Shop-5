@@ -2,15 +2,15 @@
 
 Theme von Michael Gahn DESIGN mit Hell-/Dunkelmodus, vielen Optionen und rechtssicherer Ausrichtung für DE und EU.
 
-**Status:** fertige Version 2.1.2.
+**Status:** fertige Version 2.3.0.
 
-## Version 2.1.2 herunterladen
+## Version 2.3.0 herunterladen
 
 **Fertige Version.** Bitte vor jedem Update eine Sicherung machen. Am besten zuerst in einem Testshop ausprobieren. Geprüft wurde zuletzt 0.6.1 als natives Update mit JTL-Shop 5.8.2 und PHP 8.5.12. Dabei blieben 94 Einstellungen erhalten. [Abnahme und Grenzen](docs/NATIVE-ABNAHME-061.md).
 
-- **Empfohlen – Begleitplugin mit vollständigem Template:** [MichaThemeV5-plugin-2.1.2.zip](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/download/v2.1.2/MichaThemeV5-plugin-2.1.2.zip). In JTL unter Plugins hochladen. Danach das Template im Info-Tab einrichten.
-- **Für die manuelle Dateikopie:** [michatheme-v5-jtl5-2.1.2.zip](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/download/v2.1.2/michatheme-v5-jtl5-2.1.2.zip). Darin sind das Template, das Begleitplugin und das Notification Center. Die Plugins werden nicht von allein installiert.
-- Zu beiden ZIPs gibt es eine `.sha256`-Datei (Prüfsumme) im [Release v2.1.2](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/tag/v2.1.2). Das Plugin **MGD Suche** ist ein eigenes Paket und nicht in diesen ZIPs.
+- **Empfohlen – Begleitplugin mit vollständigem Template:** [MichaThemeV5-plugin-2.3.0.zip](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/download/v2.3.0/MichaThemeV5-plugin-2.3.0.zip). In JTL unter Plugins hochladen. Danach das Template im Info-Tab einrichten.
+- **Für die manuelle Dateikopie:** [michatheme-v5-jtl5-2.3.0.zip](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/download/v2.3.0/michatheme-v5-jtl5-2.3.0.zip). Darin sind das Template, das Begleitplugin und das Notification Center. Die Plugins werden nicht von allein installiert.
+- Zu beiden ZIPs gibt es eine `.sha256`-Datei (Prüfsumme) im [Release v2.3.0](https://github.com/MichaelGahnDESIGN/MichaThemeV5_JTL-Shop-5/releases/tag/v2.3.0). Das Plugin **MGD Suche** ist ein eigenes Paket und nicht in diesen ZIPs.
 
 Neu in 1.6.0: Das Begleitplugin hat einen Reiter „Übersicht“ und eine Liste „Weitere Plugins“. Neu in 1.5.0: Das Begleitplugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de. So sehen wir, wie viele Shops es nutzen. Du kannst das abschalten (siehe „Datenschutz: Aktiv-Meldung“). Alle Änderungen stehen im [Changelog](CHANGELOG.md) · [Installation und Update](docs/INSTALL.md).
 

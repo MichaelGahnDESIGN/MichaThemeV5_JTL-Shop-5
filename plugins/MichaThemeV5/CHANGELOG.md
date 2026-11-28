@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.3.0] - 2026-11-28
+
+- Gemeinsamer MGD-Baukasten 1.18.
+
 ## 2.1.2 (2026-11-25)
 - Lizenzprüfung: Plugin-Lizenzen schalten keine Themes mehr frei.
 
