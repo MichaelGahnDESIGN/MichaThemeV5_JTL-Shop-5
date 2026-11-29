@@ -16,7 +16,7 @@ Neu in 1.6.0: Das Begleitplugin hat einen Reiter „Übersicht“ und eine Liste
 
 ## Datenschutz: Aktiv-Meldung
 
-Ab Version 2.1.2 meldet sich das Begleitplugin MichaThemeV5 bei theme.michael-gahn.de. Das passiert einmal beim Installieren, Aktivieren oder Aktualisieren. Danach höchstens einmal am Tag, und nur wenn jemand im JTL-Admin arbeitet. Im Shop (bei deinen Besuchern) passiert nichts.
+Ab Version 1.5.0 meldet sich das Begleitplugin MichaThemeV5 bei theme.michael-gahn.de. Das passiert einmal beim Installieren, Aktivieren oder Aktualisieren. Danach höchstens einmal am Tag, und nur wenn jemand im JTL-Admin arbeitet. Im Shop (bei deinen Besuchern) passiert nichts.
 
 **Was wird gesendet?** Nur diese fünf Dinge:
 
@@ -37,7 +37,7 @@ Keine Kundendaten, keine Bestellungen, keine E-Mail-Adressen, keine Shop-Inhalte
 
 Danach wird nichts mehr gesendet, und der Eintrag bei uns wird gelöscht. Das Plugin und das Template funktionieren genauso weiter.
 
-## Favicon (ab Version 2.1.2, Logo ab 1.5.2)
+## Favicon (ab Version 1.5.1, Logo ab 1.5.2)
 
 Das Favicon ist das kleine Bild im Browser-Tab.
 
@@ -65,7 +65,7 @@ Getestet mit JTL-Shop 5.8.2. Bitte vorher eine Sicherung machen und zuerst in ei
 
 **Glocke (Notification Center):** Standardmäßig aus. Sie erscheint nur, wenn zwei Dinge stimmen: Das Plugin `MichaThemeV5NotificationCenter` (Ordner `plugins/`) ist separat installiert und aktiv, und unter Einstellungen, Benachrichtigungen, Platzierung ist eine Platzierung gewählt. Ab Plugin-Version 2.1.2 legt es seine Tabellen selbst an und hat einen Bereich „Updates“. Meldungen schreibst Du im JTL-Admin im Plugin. Mehr dazu in [`docs/NOTIFICATION-CENTER.md`](docs/NOTIFICATION-CENTER.md).
 
-## Aussehen (ab Version 2.1.2)
+## Aussehen (ab Version 0.3.0)
 
 Hell: Weiß und Hellgrau. Dunkel: Anthrazit. Der Standard-Akzent ist Rot und lässt sich in den Theme-Einstellungen ändern. Rot steht nur bei bedienbaren Dingen (Kaufen-Button, Menüpunkt, Seitenzahl). Alle anderen Buttons sind neutral. Der Hell/Dunkel-Umschalter sitzt standardmäßig in der Kopfzeile.
 
@@ -77,7 +77,7 @@ Eingebunden ist er in der Einstellungsseite des Plugins MichaThemeV5: bei WooCom
 
 Ehrlich gesagt: Der Colorpicker wurde bisher nur in Test- und Demo-Umgebungen geprüft.
 
-## Icon-Leiste in der Kopfzeile (ab Version 2.1.2)
+## Icon-Leiste in der Kopfzeile (ab Version 0.4.0)
 
 Von links nach rechts: Hell/Dunkel-Schalter, Glocke, Merkliste, Favoriten, Konto, Warenkorb. Die Suche bleibt in der Mitte.
 
@@ -88,11 +88,11 @@ Von links nach rechts: Hell/Dunkel-Schalter, Glocke, Merkliste, Favoriten, Konto
 
 Mehr dazu: [`docs/INSTALL.md`](docs/INSTALL.md).
 
-## Plugin MichaThemeV5 (ab Version 2.1.2)
+## Plugin MichaThemeV5 (ab Version 0.5.1)
 
 Das Plugin gibt dem Template eine übersichtliche Einstellungsseite. Es ist freiwillig: Das Template läuft auch ohne Plugin, dann stellst du alles wie bisher unter Darstellung, Template ein. Die Werte liegen am selben Ort wie die normalen Template-Einstellungen, es wird nichts umgezogen.
 
-Das Plugin hat ab Version 2.1.2 diese Tabs: **Übersicht** (Info, Updates, Weitere Plugins, Schalter „Installation melden“), Einstellungen, Lizenzen, **Weitere Plugins**, Info und Demo-Inhalte. Die alten Tabs „Plugin-Empfehlungen“ und „Updates“ gibt es nicht mehr, ihr Inhalt steht in der Übersicht:
+Das Plugin hat ab Version 1.6.0 diese Tabs: **Übersicht** (Info, Updates, Weitere Plugins, Schalter „Installation melden“), Einstellungen, Lizenzen, **Weitere Plugins**, Info und Demo-Inhalte. Die alten Tabs „Plugin-Empfehlungen“ und „Updates“ gibt es nicht mehr, ihr Inhalt steht in der Übersicht:
 
 1. **Einstellungen**: oben die **Design-Presets** (Standard, Glas, Kompakt), ein Klick setzt mehrere Einstellungen, vorher wird gesichert. Darunter alle Optionen mit Suche. In der Gruppe „Eigene Farben“ stellst du 16 Farben getrennt für Hell und Dunkel ein, mit Farbwähler, Palette für 12 Farben und Warnung bei schlecht lesbarem Text. Leer heißt: Standard des Templates. Dazu kommt das Layout: **Kartenstil** (flach, mit Rahmen, mit Schatten), **Flächenstil** (einfarbig oder Glas) und **Inhaltsbreite** (schmal, normal, breit).
 2. **Lizenzen**: Lizenzcode einfügen und prüfen. Ohne Code läuft alles in der Free-Version.
@@ -101,7 +101,7 @@ Das Plugin hat ab Version 2.1.2 diese Tabs: **Übersicht** (Info, Updates, Weite
 
 Die Schritte zum Installieren stehen in [`docs/INSTALL.md`](docs/INSTALL.md). Das Theme und sein Begleitplugin sind im eigenen Demo-Shop mit JTL-Shop 5.8.2 nativ installiert und aktualisiert. Die aktuelle Hell-/Dunkelkorrektur wurde dort im Browser geprüft. [Prüfumfang, Ergebnisse und verbleibende Grenzen](docs/HELL-DUNKEL-PRUEFUNG.md).
 
-## Demo-Inhalte (ab Version 2.1.2)
+## Demo-Inhalte (ab Version 0.6.0)
 
 Das Plugin kann 16 Beispielartikel in 4 Kategorien mit 48 Platzhalterbildern anlegen. Nach dem Plugin-Update gibt es dafür im Plugin-Menü den Tab **Demo-Inhalte**. Per Konsole geht es auch: `php plugins/MichaThemeV5/src/Generated/demo-cli.php import`, `status` oder `remove` (mit `--yes` ohne Rückfrage).
 
@@ -136,6 +136,49 @@ Der Code des Update Clients liegt in `plugins/MichaThemeV5/src/Update` und wird 
 
 Dieses Repo enthält nur die kostenlosen Funktionen (Free). Pro-Funktionen und Erweiterungen werden separat und privat ausgeliefert und sind nicht Teil dieses Repos; Informationen, Kauf und Verwaltung unter https://theme.michael-gahn.de (Konto erforderlich).
 
+## Rechtliches
+
+Alle rechtlichen Angaben sind technische Hinweise zum Stand der Erstellung und keine Rechtsberatung. Vor Veröffentlichung von einer Anwältin oder einem Anwalt prüfen lassen.
+
+<!-- MGD-RELATED:START -->
+## Skill-Empfehlungen
+
+## Verwandte MGD Projekte
+
+<details><summary>Alle MGD-Skills und Werkzeuge anzeigen</summary>
+
+| Projekt | Befehl | Wofür |
+|---|---|---|
+| [MGD_Todo_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Todo_SKILL) | `/todo` | Aufgabenliste in einer HTML-Datei, dazu /board, /wissen, /fragenkatalog, /prozesse |
+| [MGD_DEV_SKILL](https://github.com/MichaelGahnDESIGN/MGD_DEV_SKILL) | `/dev` | Release, Sync, Backup, Cleanup, Tests und Wissensdokumentation |
+| [MGD_Autopilot_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Autopilot_SKILL) | `/autopilot` | Projektziele sicher unbeaufsichtigt abarbeiten |
+| [MGD_Backup_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Backup_SKILL) | `/backup` | Backups lokal, NAS und Cloud mit Prüfsummen |
+| [MGD_AI-Thread](https://github.com/MichaelGahnDESIGN/MGD_AI-Thread) | `/thread` | Ehrliche Übergabe, bevor das Kontextfenster voll ist |
+| [MGD_ProjectClean_SKILL](https://github.com/MichaelGahnDESIGN/MGD_ProjectClean_SKILL) | `/projectclean` | Abschluss und Aufräumen: Version, Tests, Commit, Doku, Backup |
+| [MGD_Living-Documentation](https://github.com/MichaelGahnDESIGN/MGD_Living-Documentation) | `/doku` | Lebendige Dokumentation: keine Entscheidung geht verloren |
+| [MGD_BugReport_SKILL](https://github.com/MichaelGahnDESIGN/MGD_BugReport_SKILL) | `/bugreport` | Handbuch für Bug-Reports, Feedback und QA in Apps |
+| [MGD_AI-PlayTest_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-PlayTest_SKILL) | `/playtest` | Test aus Nutzerperspektive für KI-gebaute Funktionen |
+| [MGD_AI-Testaccount_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-Testaccount_SKILL) | `/testaccount` | Testkonten per Plus-Adresse mit klaren Sicherheitsregeln |
+| [MGD_Software-Updater_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Software-Updater_SKILL) | `/software-updater` | Update-Systeme planen und umsetzen |
+| [MGD_Divi5-Dev_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Divi5-Dev_SKILL) | `/divi` | WordPress und Divi 5: Animationen, Plugins, Child-Themes |
+| [MGD_JTL-OPC_SKILL](https://github.com/MichaelGahnDESIGN/MGD_JTL-OPC_SKILL) | `/jtl-opc` | JTL-Shop-5-Seiten im OnPage Composer automatisch befüllen |
+| [MGD-SEO](https://github.com/MichaelGahnDESIGN/MGD-SEO) | `/seo` | SEO-Skill mit lokalem Prüfkern |
+| [MGD-Motion-Graphics-Video-Skill](https://github.com/MichaelGahnDESIGN/MGD-Motion-Graphics-Video-Skill) | `/mgd-video` | Reels, YouTube, Werbefilme und Animationen |
+| [MGD-Foundry-VTT_Skill](https://github.com/MichaelGahnDESIGN/MGD-Foundry-VTT_Skill) | `/vttl-notizbuch` | Foundry VTT und D&D-Notizbücher |
+| [MGD_AI-Basic-Projektordner_TOOL](https://github.com/MichaelGahnDESIGN/MGD_AI-Basic-Projektordner_TOOL) | `Vorlage` | Projektordner für ChatGPT Codex, Cowork und Claude Code |
+| [MGD_Docker_Projektbuilder](https://github.com/MichaelGahnDESIGN/MGD_Docker_Projektbuilder) | `Generator` | Docker-Plattform-Gerüste aus sechs Fragen |
+| [MGD_Claude-Codex_MCP](https://github.com/MichaelGahnDESIGN/MGD_Claude-Codex_MCP) | `MCP` | Lokales MCP für Aufgaben, Chat und Übergaben zwischen KI-Agenten |
+
+</details>
+
+Mit `/skill-update` (im Todo-Skill) holst du alle lokal installierten MGD-Skills auf den neuesten Stand.
+<!-- MGD-RELATED:END -->
+
+Alle MGD-Plugins für WordPress, Shopware, JTL und Shopify findest du im Katalog: [theme.michael-gahn.de/plugins](https://theme.michael-gahn.de/plugins).
+
+<!-- MGD-LEGAL -->
+---
+
 ## Lizenz
 
 Alle Rechte vorbehalten, Copyright (c) 2026 Michael Gahn DESIGN (siehe Datei [`LICENSE`](LICENSE)). Das Theme ist kein Open Source.
@@ -146,6 +189,35 @@ Alle Rechte vorbehalten, Copyright (c) 2026 Michael Gahn DESIGN (siehe Datei [`L
 
 Das ist keine Rechtsberatung; die Lizenzfrage wird noch rechtlich geprüft.
 
-## Rechtliches
+## Impressum
 
-Alle rechtlichen Angaben sind technische Hinweise zum Stand der Erstellung und keine Rechtsberatung. Vor Veröffentlichung von einer Anwältin oder einem Anwalt prüfen lassen.
+**Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)**
+
+Michael Gahn DESIGN  
+Michael Gahn  
+Dr.-Theodor-Brugsch Str. 12  
+08529 Plauen  
+Sachsen  
+Deutschland
+
+Tel.: +49 (0) 151 59156639  
+E-Mail: Anfrage@Michael-Gahn.de
+
+Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:  
+Steuernummer: 223/222/02451  
+Ust-ID: DE288143343
+
+Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.
+
+**Redaktionell verantwortlich:**
+
+Michael Gahn DESIGN  
+Michael Gahn  
+Dr.-Theodor-Brugsch Str. 12  
+08529 Plauen  
+Sachsen  
+Deutschland
+
+Tel.: +49 (0) 151 59156639  
+E-Mail: Anfrage@Michael-Gahn.de
+<!-- /MGD-LEGAL -->
