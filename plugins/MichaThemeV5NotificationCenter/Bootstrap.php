@@ -15,6 +15,8 @@ final class Bootstrap extends Bootstrapper
     public function boot(Dispatcher $dispatcher): void
     {
         parent::boot($dispatcher);
+        // Konto verbinden: Domain-Prüfung /?mgd_verify=… beantworten (Baukasten 1.20)
+        Setup::answerVerify();
         // Theme prüft class_exists(..., false), darum hier immer laden
         require_once __DIR__ . '/src/NotificationBridge.php';
         require_once __DIR__ . '/src/NotificationActions.php';
