@@ -90,7 +90,8 @@ $makeDocument = static function (bool $findThrows = false): object {
             return $this;
         }
 
-        public function first(): object
+        // wie echtes phpQuery: eq() gibt es, first() nicht
+        public function eq(int $index): object
         {
             return $this;
         }
