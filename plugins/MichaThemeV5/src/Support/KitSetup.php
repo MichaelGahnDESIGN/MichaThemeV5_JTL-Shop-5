@@ -14,12 +14,13 @@ final class KitSetup
     /**
      * dataFolder = alter Ordner, sonst gehen Install-ID + Schalter verloren
      * repo leer, weil das Repo auch MGD Suche + Notification Center enthält (sonst blendet der Baukasten die aus)
+     * ownPro = Pro läuft über unseren Reiter Lizenzen (ab nächstem Baukasten)
      *
      * @return array<string,mixed>
      */
     public static function options(): array
     {
-        return ['dataFolder' => UpdateData::FOLDER, 'repo' => ''];
+        return ['dataFolder' => UpdateData::FOLDER, 'repo' => '', 'ownPro' => true];
     }
 
     // null = irgendwas fehlt, dann passiert einfach nix

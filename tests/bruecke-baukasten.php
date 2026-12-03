@@ -221,6 +221,7 @@ namespace {
     ok('root-keys.json im Plugin (öffentliche Schlüssel)', is_file($plugin . '/update/root-keys.json') && !str_contains((string) file_get_contents($plugin . '/update/root-keys.json'), 'PRIVATE'));
 
     // 3. Datenordner: alte install.json wird weiterbenutzt
+    ok('Pro über eigenen Reiter Lizenzen (ownPro)', (KitSetup::options()['ownPro'] ?? false) === true);
     ok('dataFolder = alter Ordner', KitSetup::options()['dataFolder'] === 'mgd_update_michathemev5' && UpdateData::FOLDER === 'mgd_update_michathemev5');
     $old = $tmp . '/templates_c/mgd_update_michathemev5';
     mkdir($old, 0700, true);
