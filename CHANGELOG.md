@@ -2,6 +2,13 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## MGD Suche (noch nicht veröffentlicht)
+
+- Fix: Die Merkmal-Hinweise erscheinen jetzt wirklich auf der Suchseite (vorher scheiterte die Ausgabe still).
+- Fix: Im JTL-Systemlog stehen keine vollen Server-Pfade mehr, nur noch Dateinamen.
+- Farben: Standard-Akzentfarbe ist jetzt Rot, keine Gold-, Beige- oder Brauntöne mehr. Eine selbst eingestellte Farbe bleibt.
+- Die Merkmal-Links nutzen die Textfarbe des Shops, damit sie auch im dunklen Design lesbar sind.
+
 ## MGD Suche 2.5.5 (03.12.2026)
 
 - Neu: Einstellung „Maximale Breite des Suchfelds“, Standard 600 px (0 = ohne Limit).

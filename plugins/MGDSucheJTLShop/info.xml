@@ -56,7 +56,7 @@
                         <Option value="compact" sort="2">Kompakt</Option>
                     </SelectboxOptions>
                 </Setting>
-                <Setting type="colorpicker" initialValue="#5b4de3" sort="70" conf="Y">
+                <Setting type="colorpicker" initialValue="#a8101a" sort="70" conf="Y">
                     <Name>Akzentfarbe</Name>
                     <Description>Farbe für Fokus und Merkmal-Links. Kontrast mit dem verwendeten Shop-Theme prüfen.</Description>
                     <ValueName>mgd_search_accent_color</ValueName>
