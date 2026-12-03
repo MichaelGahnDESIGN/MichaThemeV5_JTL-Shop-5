@@ -2,12 +2,13 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
-## MGD Suche 2.5.6 (noch nicht veröffentlicht)
+## MGD Suche 2.5.6 (03.12.2026)
 
 - Fix: Die Merkmal-Hinweise erscheinen jetzt wirklich auf der Suchseite (vorher scheiterte die Ausgabe still).
 - Fix: Im JTL-Systemlog stehen keine vollen Server-Pfade mehr, nur noch Dateinamen.
 - Farben: Standard-Akzentfarbe ist jetzt Rot, keine Gold-, Beige- oder Brauntöne mehr. Eine selbst eingestellte Farbe bleibt.
 - Die Merkmal-Links nutzen die Textfarbe des Shops, damit sie auch im dunklen Design lesbar sind.
+- Gemeinsamer MGD-Baukasten 1.22.1: Seitenrahmen und Lizenzkarte mit Free-Schlüssel.
 
 ## MGD Suche 2.5.5 (03.12.2026)
 
