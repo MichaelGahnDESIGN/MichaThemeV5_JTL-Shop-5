@@ -70,7 +70,7 @@ final class SearchPageEnhancer
 
         // NOVA besitzt ein main-Element; ohne Treffer passiert absichtlich nichts.
         // Das ist sicherer als Ergebnislisten aus fremden Child-Templates zu überschreiben.
-        $document->find('main')->first()->prepend($this->renderHints($matches));
+        $document->find('main')->eq(0)->prepend($this->renderHints($matches));
     }
 
     private function injectAssets(object $document, string $baseURL): void

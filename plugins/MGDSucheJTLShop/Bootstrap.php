@@ -153,13 +153,19 @@ final class Bootstrap extends Bootstrapper
         }
     }
 
+    // Server-Pfade raus, nur Dateiname bleibt (TypeError schreibt sonst alles rein)
+    private function withoutPaths(string $message): string
+    {
+        return (string) preg_replace('#(?<![\w:/.])(?:[A-Za-z]:)?(?:[/\\\\][^/\\\\:\n]+?)+[/\\\\](?=[\w.-]+\.(?:php|phtml|tpl|inc)\b)#', '', $message);
+    }
+
     // Eintrag ins JTL Systemlog, darf selbst nie was kippen
     private function logFailure(\Throwable $e): void
     {
         try {
             Shop::Container()->getLogService()->warning(
                 'MGDSucheJTLShop: ' . get_class($e) . ' in ' . basename($e->getFile()) . ':' . $e->getLine()
-                . ' - ' . mb_substr($e->getMessage(), 0, self::LOG_MESSAGE_LENGTH, 'UTF-8')
+                . ' - ' . mb_substr($this->withoutPaths($e->getMessage()), 0, self::LOG_MESSAGE_LENGTH, 'UTF-8')
             );
         } catch (\Throwable) {
             // kein Log möglich, egal

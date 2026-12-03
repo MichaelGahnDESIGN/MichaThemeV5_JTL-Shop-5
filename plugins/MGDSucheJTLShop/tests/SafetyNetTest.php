@@ -90,7 +90,8 @@ $makeDocument = static function (bool $findThrows = false): object {
             return $this;
         }
 
-        public function first(): object
+        // wie echtes phpQuery: eq() gibt es, first() nicht
+        public function eq(int $index): object
         {
             return $this;
         }
@@ -197,6 +198,13 @@ $dispatcher = new Dispatcher();
 $check('Start mit Fehler: Shop läuft weiter', $survives(static fn () => (new Bootstrap())->boot($dispatcher)));
 $check('Start mit Fehler: kein Hook angemeldet', $dispatcher->events === []);
 $check('Start mit Fehler: Logeintrag mit Pluginname', count(Shop::$log) === 1 && str_starts_with(Shop::$log[0], 'MGDSucheJTLShop: '));
+
+// Log ohne Server-Pfade (TypeError Text enthält volle Pfade)
+$strip = new ReflectionMethod(Bootstrap::class, 'withoutPaths');
+$raw = 'f(): Argument #1 must be of type int, string given, called in /www/htdocs/w01/my shop/plugins/X/src/A.php on line 5 and C:\\web\\shop\\B.php';
+$clean = $strip->invoke(new Bootstrap(), $raw);
+$check('Log: keine Server-Pfade', $clean === 'f(): Argument #1 must be of type int, string given, called in A.php on line 5 and B.php');
+$check('Log: Text ohne Pfad bleibt', $strip->invoke(new Bootstrap(), 'DB weg, siehe https://example.test/a/index.php') === 'DB weg, siehe https://example.test/a/index.php');
 
 Shop::$logThrows = true;
 $check('Start mit Fehler und ohne Log: Shop läuft weiter', $survives(static fn () => (new Bootstrap())->boot(new Dispatcher())));

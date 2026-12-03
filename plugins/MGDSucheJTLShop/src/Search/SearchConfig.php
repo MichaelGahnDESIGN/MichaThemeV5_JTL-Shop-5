@@ -55,9 +55,9 @@ final class SearchConfig
 
     public function accentColor(): string
     {
-        $color = $this->value('mgd_search_accent_color', '#5b4de3');
+        $color = $this->value('mgd_search_accent_color', '#a8101a');
 
-        return preg_match('/^#[0-9a-fA-F]{6}$/', $color) === 1 ? $color : '#5b4de3';
+        return preg_match('/^#[0-9a-fA-F]{6}$/', $color) === 1 ? $color : '#a8101a';
     }
 
     private function value(string $key, string $fallback): string
