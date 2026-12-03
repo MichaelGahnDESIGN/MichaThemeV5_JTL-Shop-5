@@ -8,9 +8,10 @@
 .mt-frame .mtadm + .mtadm { margin-top: var(--mgd-ui-space-3); }
 /* WP Reiter im Rahmen */
 .mt-frame .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: var(--mgd-ui-space-1); margin: 0 0 var(--mgd-ui-space-4); padding: 0; border-bottom: 1px solid var(--mgd-ui-border); }
-.mt-frame .nav-tab-wrapper a.nav-tab:not(.button) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 var(--mgd-ui-space-4); background: transparent; border: 0; border-bottom: 3px solid transparent; color: var(--mgd-ui-text); }
-.mt-frame .nav-tab-wrapper a.nav-tab:not(.button):hover { background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); }
-.mt-frame .nav-tab-wrapper a.nav-tab-active:not(.button) { border-bottom-color: var(--mgd-ui-accent); color: var(--mgd-ui-heading); font-weight: 700; }
+/* die :not() Kette muss bleiben, sonst macht der Baukasten die Reiter im Dunkeln linkblau */
+.mgd-ui.mt-frame .nav-tab-wrapper a.nav-tab:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 var(--mgd-ui-space-4); background: transparent; border: 0; border-bottom: 3px solid transparent; color: var(--mgd-ui-text); }
+.mgd-ui.mt-frame .nav-tab-wrapper a.nav-tab:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button):hover { background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); }
+.mgd-ui.mt-frame .nav-tab-wrapper a.nav-tab.nav-tab-active:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { border-bottom-color: var(--mgd-ui-accent); color: var(--mgd-ui-heading); font-weight: 700; }
 /* Hinweise von WP immer lesbar */
 .mt-frame .notice { margin: 0 0 var(--mgd-ui-space-4); background: var(--mgd-ui-bg); color: var(--mgd-ui-text); }
 .mt-frame .notice p { color: var(--mgd-ui-text); }
@@ -67,9 +68,10 @@
 .mtadm-note--ok { border-left-color: var(--ok); }
 .mtadm-note--err { border-left-color: var(--bad); }
 /* Links die wie Knopf oder Reiter aussehen, stärker als die Link-Farbe aus mgd-ui.css */
-.mt-frame .mtadm a.mtadm-primary:not(.button), .mt-frame .mtadm a.mtadm-primary:not(.button):hover { color: var(--mgd-ui-on-accent); }
-.mt-frame .mtadm .mtadm-nav a:not(.button) { color: var(--mgd-ui-text); }
-.mt-frame .mtadm .mtadm-nav a[aria-current]:not(.button) { color: var(--mgd-ui-heading); }
+.mgd-ui.mt-frame .mtadm a.mtadm-primary:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button), .mgd-ui.mt-frame .mtadm a.mtadm-primary:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button):hover { color: var(--mgd-ui-on-accent); }
+/*Gruppen-Liste links, Textfarbe wie im Hellen */
+.mgd-ui.mt-frame .mtadm .mtadm-nav a:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-text); }
+.mgd-ui.mt-frame .mtadm .mtadm-nav a[aria-current]:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-heading); }
 .mtadm-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .mtadm-clear { margin-top: .5rem; }
 .mtadm .mt-cp { margin-top: .75rem; }
