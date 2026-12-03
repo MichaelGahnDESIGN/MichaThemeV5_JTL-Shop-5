@@ -2,7 +2,7 @@
 
 ## [2.5.5] - 2026-12-03
 
-- Einheitlicher MGD-Seitenkopf und neue Lizenzkarte, Baukasten 1.22.0.
+- Einheitlicher MGD-Seitenkopf und neue Lizenzkarte, Baukasten 1.22.1.
 
 ## [2.5.4] - 2026-12-03
 
