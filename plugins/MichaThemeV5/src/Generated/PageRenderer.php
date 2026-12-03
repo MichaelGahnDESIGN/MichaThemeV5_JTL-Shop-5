@@ -73,8 +73,7 @@ final class PageRenderer
         $h .= '<h2 class="mtadm-sr">Empfohlene Plugins</h2><ul class="mtadm-cards">';
         $image = $o['imageUrl'] ?? null;
         foreach ($res['items'] as $it) {
-            $style = $it['accent'] !== null ? ' style="--mtadm-card-accent:' . self::e($it['accent']) . '"' : '';
-            $h .= '<li class="mtadm-pcard"' . $style . '><div class="mtadm-pcard-head">';
+            $h .= '<li class="mtadm-pcard"><div class="mtadm-pcard-head">';
             $icon = is_callable($image) && $it['icon_url'] !== null ? $image($it['icon_url']) : null;
             $h .= $icon ? '<img src="' . self::e($icon) . '" alt="" width="48" height="48" loading="lazy">' : '<span class="mtadm-pcard-ico" aria-hidden="true">' . self::e(mb_strtoupper(mb_substr($it['name'], 0, 1))) . '</span>';
             $h .= '<div><h3>' . self::e($it['name']) . '</h3><p class="mtadm-meta">';
@@ -86,7 +85,7 @@ final class PageRenderer
             if ($it['version'] !== '') {
                 $meta[] = 'Version ' . self::e($it['version']);
             }
-            $h .= implode(' · ', array_map(static fn (string $m): string => str_starts_with($m, '<') ? $m : self::e($m), $meta)) . '</p></div></div>';
+            $h .= implode(' ', array_map(static fn (string $m): string => '<span>' . (str_starts_with($m, '<') ? $m : self::e($m)) . '</span>', $meta)) . '</p></div></div>';
             $h .= '<p>' . self::e($it['description']) . '</p><p class="mtadm-actions">';
             if ($it['download_url'] !== null) {
                 $h .= '<a class="mtadm-primary" href="' . self::e($it['download_url']) . '" target="_blank" rel="noopener noreferrer">Herunterladen<span class="mtadm-sr">: ' . self::e($it['name']) . ' (öffnet in neuem Tab)</span></a>';

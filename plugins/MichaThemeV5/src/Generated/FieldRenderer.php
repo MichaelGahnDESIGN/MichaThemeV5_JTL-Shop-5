@@ -214,11 +214,11 @@ final class FieldRenderer
         foreach ($res as $r) {
             if (!$r['ok']) {
                 $bad++;
-                $h .= '<li class="is-bad"><span aria-hidden="true">⚠ </span>Achtung: ' . self::e($r['label']) . ': ' . self::e(str_replace('.', ',', (string) $r['ratio'])) . ' zu 1, empfohlen mindestens ' . self::e(str_replace('.', ',', (string) $r['min'])) . ' zu 1. Gespeichert wird trotzdem.</li>';
+                $h .= '<li class="is-bad">Achtung: ' . self::e($r['label']) . ': ' . self::e(str_replace('.', ',', (string) $r['ratio'])) . ' zu 1, empfohlen mindestens ' . self::e(str_replace('.', ',', (string) $r['min'])) . ' zu 1. Gespeichert wird trotzdem.</li>';
             }
         }
         if ($res && !$bad) {
-            $h = '<li class="is-ok"><span aria-hidden="true">✓ </span>Alle geprüften Kontraste sind in Ordnung.</li>';
+            $h = '<li class="is-ok">Alle geprüften Kontraste sind in Ordnung.</li>';
         }
 
         return $h;

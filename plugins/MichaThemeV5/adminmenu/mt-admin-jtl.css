@@ -1,6 +1,4 @@
 /* JTL-Admin Anpassungen für die MichaThemeV5-Oberfläche (Bootstrap 4 im Admin) */
-.mtadm-note--ok { border-left-color: var(--ok); }
-.mtadm-note--err { border-left-color: var(--bad); }
 /* Admin-Schrift und Zeilenhöhe von JTL nicht erben */
 .mtadm h2, .mtadm h3 { font-family: inherit; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .mtadm fieldset { min-width: 0; }

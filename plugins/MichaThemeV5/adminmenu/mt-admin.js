@@ -105,10 +105,10 @@
         ul.textContent = '';
         bad.forEach(function (r) {
           var li = document.createElement('li'); li.className = 'is-bad';
-          li.textContent = '⚠ Achtung: ' + r.label + ': ' + fmt(r.ratio) + ' zu 1, empfohlen mindestens ' + fmt(r.min) + ' zu 1. Gespeichert wird trotzdem.';
+          li.textContent = 'Achtung: ' + r.label + ': ' + fmt(r.ratio) + ' zu 1, empfohlen mindestens ' + fmt(r.min) + ' zu 1. Gespeichert wird trotzdem.';
           ul.appendChild(li);
         });
-        if (res.length && !bad.length) { var ok = document.createElement('li'); ok.className = 'is-ok'; ok.textContent = '✓ Alle geprüften Kontraste sind in Ordnung.'; ul.appendChild(ok); }
+        if (res.length && !bad.length) { var ok = document.createElement('li'); ok.className = 'is-ok'; ok.textContent = 'Alle geprüften Kontraste sind in Ordnung.'; ul.appendChild(ok); }
       });
     }
     fields.forEach(function (f) {

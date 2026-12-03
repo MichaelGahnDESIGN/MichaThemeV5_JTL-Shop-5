@@ -163,6 +163,6 @@ abstract class Page
     {
         $v = (string) (require dirname(__DIR__) . '/Generated/version.php')['version'];
 
-        return Look::inline() . PageRenderer::frame('MichaThemeV5 · ' . $title, 'Version ' . $v . ($intro !== '' ? ' · ' . $intro : ''), Look::modeSwitch(), $body);
+        return Look::inline() . PageRenderer::frame('MichaThemeV5 ' . $title, ($intro !== '' ? $intro . '. ' : '') . 'Version ' . $v, Look::modeSwitch(), $body);
     }
 }
