@@ -191,14 +191,6 @@
       });
     });
 
-    // Lizenzcode anzeigen (Passwortfeld)
-    $$(document, '[data-mtadm-show]').forEach(function (c) {
-      c.addEventListener('change', function () {
-        var i = document.getElementById(c.getAttribute('data-mtadm-show'));
-        if (i) { i.type = c.checked ? 'text' : 'password'; }
-      });
-    });
-
     if (form) {
       form.addEventListener('submit', function () { submitting = true; });
     }
@@ -219,6 +211,16 @@
     return o;
   }
 
-  function boot() { $$(document, '[data-mtadm]').forEach(init); }
+  // Lizenzcode anzeigen (Passwortfeld) - Lizenz-Seite hat kein data-mtadm
+  function showToggles() {
+    $$(document, '[data-mtadm-show]').forEach(function (c) {
+      c.addEventListener('change', function () {
+        var i = document.getElementById(c.getAttribute('data-mtadm-show'));
+        if (i) { i.type = c.checked ? 'text' : 'password'; }
+      });
+    });
+  }
+
+  function boot() { showToggles(); $$(document, '[data-mtadm]').forEach(init); }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
