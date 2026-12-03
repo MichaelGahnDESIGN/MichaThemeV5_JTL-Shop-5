@@ -78,7 +78,7 @@
         var cur = !searching && a.getAttribute('data-mtadm-nav') === st.group;
         if (cur) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
       });
-      if (emptyEl) { emptyEl.hidden = shown !== 0; }
+      if (emptyEl) { emptyEl.hidden = shown !== 0; emptyEl.textContent = L.countText(shown, searching); }
       if (countEl) { countEl.textContent = L.countText(shown, searching); }
     }
 

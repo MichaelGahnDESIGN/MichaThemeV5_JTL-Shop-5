@@ -2,6 +2,15 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.1] - 2026-12-03
+
+- Die Einstellungsseiten haben jetzt denselben Seitenkopf wie alle MGD-Plugins, mit Logo und Hell-Dunkel-Schalter.
+- Behoben: „Code anzeigen“ auf der Lizenz-Seite funktioniert wieder.
+- Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
+- Farben nur noch in Schwarz, Weiß und Rot. Bunt sind nur Hinweiskästen.
+- Gemeinsamer MGD-Baukasten 1.22.1.
+- Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## MGD Suche 2.5.6 (03.12.2026)
 
 - Fix: Die Merkmal-Hinweise erscheinen jetzt wirklich auf der Suchseite (vorher scheiterte die Ausgabe still).

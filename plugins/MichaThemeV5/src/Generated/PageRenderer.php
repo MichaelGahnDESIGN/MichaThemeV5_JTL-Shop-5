@@ -14,14 +14,6 @@ final class PageRenderer
         return FieldRenderer::e($s);
     }
 
-    // Rahmen mit Kopf (einheitliches MGD Design), $switch = Umschalter aus dem Baukasten, body ist schon escaped
-    public static function frame(string $title, string $intro, string $switch, string $body, string $afterHead = ''): string
-    {
-        return '<div class="mgd-ui mt-frame"><header class="mgd-ui-head"><div class="mgd-ui-head__text"><h1>' . self::e($title) . '</h1>'
-            . ($intro !== '' ? '<p>' . self::e($intro) . '</p>' : '') . '</div><div class="mgd-ui-head__actions">' . $switch . '</div></header>'
-            . $afterHead . $body . '</div>';
-    }
-
     /**
      * @param array{kind:string,title:string,text:string} $desc LicenseTexts::describe()
      * @param array<string,mixed> $o formOpen, formClose (HTML), masked (z. B. "…a1b2c3"), hasToken (bool), shopUrl

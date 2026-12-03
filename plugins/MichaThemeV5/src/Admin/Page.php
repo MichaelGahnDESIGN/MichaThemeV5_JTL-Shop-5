@@ -6,8 +6,8 @@ namespace Plugin\MichaThemeV5\Admin;
 
 use JTL\Plugin\PluginInterface;
 use JTL\Shop;
-use MichaThemeV5\Plugin\{FieldRenderer, PageRenderer};
-use Plugin\MichaThemeV5\Kit\Ui\Look;
+use MichaThemeV5\Plugin\FieldRenderer;
+use Plugin\MichaThemeV5\Kit\Ui\{Look, PageFrame};
 use Plugin\MichaThemeV5\Support\{Perms, Redirect};
 
 defined('PFAD_ROOT') || exit;
@@ -152,7 +152,7 @@ abstract class Page
     /** Fertige Ausgabe eines Tabs. */
     abstract public function render(): string;
 
-    // Tab mit Kopf + Hell/Dunkel Umschalter (einheitliches MGD Design)
+    // Tab mit dem Baukasten Kopf (Logo, Titel, Hell/Dunkel), sieht aus wie Übersicht
     public function framed(): string
     {
         return self::frameTab($this->tabName(), self::INTROS[$this->tabKey()] ?? '', $this->render());
@@ -163,6 +163,6 @@ abstract class Page
     {
         $v = (string) (require dirname(__DIR__) . '/Generated/version.php')['version'];
 
-        return Look::inline() . PageRenderer::frame('MichaThemeV5 ' . $title, ($intro !== '' ? $intro . '. ' : '') . 'Version ' . $v, Look::modeSwitch(), $body);
+        return Look::inline() . PageFrame::render('mt-frame', 'MichaThemeV5 ' . $title, ($intro !== '' ? $intro . '. ' : '') . 'Version ' . $v, $body);
     }
 }

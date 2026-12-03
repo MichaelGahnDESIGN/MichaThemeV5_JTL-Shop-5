@@ -1,5 +1,14 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.1] - 2026-12-03
+
+- Die Einstellungsseiten haben jetzt denselben Seitenkopf wie alle MGD-Plugins, mit Logo und Hell-Dunkel-Schalter.
+- Behoben: „Code anzeigen“ auf der Lizenz-Seite funktioniert wieder.
+- Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
+- Farben nur noch in Schwarz, Weiß und Rot. Bunt sind nur Hinweiskästen.
+- Gemeinsamer MGD-Baukasten 1.22.1.
+- Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [2.5.0] - 2026-12-03
 
 - Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.

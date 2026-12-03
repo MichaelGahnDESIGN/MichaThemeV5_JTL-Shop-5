@@ -15,7 +15,8 @@
   }
   // Wie viele Felder sichtbar sind -> Text für den Screenreader
   function countText(n, searching) {
-    if (n === 0) { return 'Keine Einstellung gefunden'; }
+    // ohne Suche leer = Gruppe hat nur Experten-Felder
+    if (n === 0) { return searching ? 'Keine Einstellung gefunden' : 'Diese Gruppe hat nur Einstellungen für Experten. Wählen Sie oben „Experte“.'; }
     if (!searching) { return ''; }
     return n === 1 ? '1 Treffer' : n + ' Treffer';
   }
