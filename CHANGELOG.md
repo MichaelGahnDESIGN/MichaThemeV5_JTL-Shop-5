@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.4.0] - 2026-12-03
+
+- Neue Karte Konto im Begleitplugin: Shop mit dem Kundenkonto auf theme.michael-gahn.de verbinden (Baukasten 1.20.0). Template-Version angeglichen.
+
 ## [2.3.0] - 2026-11-28
 
 - Gemeinsamer MGD-Baukasten 1.18 im Begleitplugin, Template-Version angeglichen.

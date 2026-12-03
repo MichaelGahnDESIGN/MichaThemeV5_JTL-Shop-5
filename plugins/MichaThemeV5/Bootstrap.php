@@ -24,6 +24,8 @@ final class Bootstrap extends Bootstrapper
     {
         parent::boot($dispatcher);
         require_once __DIR__ . '/src/autoload.php';
+        // Konto verbinden > Domain-Prüfung /?mgd_verify=… beantwroten
+        Setup::answerVerify();
         // Bridge laden, damit das Template sie mit class_exists(..., false) findet
         require_once __DIR__ . '/src/Bridge.php';
         // Aktiv-Meldung max 1x am Tag, nur Backend. backend.notification = Admin-Glocke, kommt nur im Admin (wie im JTL-Bootstrapper selbst)
