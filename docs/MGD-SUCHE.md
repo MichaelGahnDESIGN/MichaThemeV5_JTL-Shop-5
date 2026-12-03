@@ -6,12 +6,12 @@ MGD Suche verbessert die bestehende JTL-Shop-5-Suche, ohne ihre Preis-, Sichtbar
 
 Beispiel: Sucht ein Besucher nach `Baumwolle` und dieser Wert ist als JTL-Merkmal gepflegt, erscheint ein Link wie `Material: Baumwolle`. Der Klick führt zu JTLs eigener Merkmalfilteransicht.
 
-## Funktionsumfang 2.1.1
+## Funktionsumfang 2.2.1
 
 - Das Plugin verändert das Suchformular des Shops nicht. Es zeigt nur auf der Ergebnisseite passende Merkmale an
 - Reiter im Backend in dieser Reihenfolge: **Einstellungen**, **Übersicht**, **Weitere Plugins** (MGD Plugin-Baukasten)
 - Sicherheitsnetz: Ein Fehler im Plugin schaltet nur das Plugin für diesen Seitenaufruf ab, der Shop läuft weiter. Der Fehler steht im JTL-Systemlog (Eintrag beginnt mit `MGDSucheJTLShop:`)
-- Einstellungen im JTL-Backend für Aktivierung, Abgleichart, Mindestlänge, Ergebnislimit, Darstellung und Akzentfarbe
+- Einstellungen im JTL-Backend für Aktivierung, Abgleichart, Mindestlänge, Ergebnislimit, Darstellung, Akzentfarbe und maximaler Breite des Suchfelds (Standard 600 px, 0 = ohne Limit)
 - exakter, optionaler Präfix-Abgleich von Merkmalwerten in der aktuellen Shopsprache
 - keine Änderung an JTL-Kerndateien, keine externe Suche, keine Cookies, kein LocalStorage und kein Tracking
 - lokale CSS- und JavaScript-Dateien; die JavaScript-Datei versendet keine Anfragen und fügt nichts in die Seite ein

@@ -8,7 +8,7 @@
     <XMLVersion>102</XMLVersion>
     <ShopVersion>5.8.0</ShopVersion>
     <CreateDate>2026-11-07</CreateDate>
-    <Version>2.1.1</Version>
+    <Version>2.2.1</Version>
     <Install>
         <FlushTags>CACHING_GROUP_TEMPLATE,CACHING_GROUP_FILTER,CACHING_GROUP_FILTER_CHARACTERISTIC</FlushTags>
         <Adminmenu>
@@ -41,6 +41,11 @@
                     <Name>Maximale Merkmal-Hinweise</Name>
                     <Description>Begrenzt die Anzeige und schützt die Suchseite bei großen Sortimenten. Empfohlen: 6.</Description>
                     <ValueName>mgd_search_maximum_hints</ValueName>
+                </Setting>
+                <Setting type="number" initialValue="600" sort="50" conf="Y">
+                    <Name>Maximale Breite des Suchfelds (px)</Name>
+                    <Description>Breiter wird das Suchfeld im Kopf des Shops nicht. Standard: 600. Mit 0 gibt es kein Limit.</Description>
+                    <ValueName>mgd_search_max_width</ValueName>
                 </Setting>
                 <Setting type="selectbox" initialValue="cards" sort="60" conf="Y">
                     <Name>Darstellung der Merkmal-Hinweise</Name>

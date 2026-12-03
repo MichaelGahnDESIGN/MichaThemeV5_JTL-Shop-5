@@ -79,8 +79,12 @@ final class SearchPageEnhancer
         $js = htmlspecialchars($baseURL . '/frontend/js/mgd-search.js', ENT_QUOTES, 'UTF-8');
         $accent = htmlspecialchars($this->config->accentColor(), ENT_QUOTES, 'UTF-8');
 
+        $width = $this->config->maximumWidth();
+        // Suchfeld Breite
+        $style = $width > 0 ? '<style>#search .search-wrapper{max-width:' . $width . 'px;margin-left:auto;margin-right:auto}</style>' : '';
+
         $document->find('head')->append(
-            '<link rel="stylesheet" href="' . $css . '">' .
+            '<link rel="stylesheet" href="' . $css . '">' . $style .
             '<script defer src="' . $js . '" ' .
             'data-mgd-search-accent="' . $accent . '"></script>'
         );
