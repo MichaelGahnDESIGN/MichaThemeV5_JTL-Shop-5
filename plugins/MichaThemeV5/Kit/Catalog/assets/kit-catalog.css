@@ -220,7 +220,7 @@
   top: 7px;
   font-size: 25px;
   line-height: 1.3;
-  color: #615a57;
+  color: var(--mgd-ui-text-muted, #615a57); /* Lupe, im Dunkeln war 2,8:1 */
 }
 .mgd-kit-catalog .mgd-kit-catalog__search input {
   width: 100%;

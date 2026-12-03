@@ -4,8 +4,6 @@
 /* Rahmen mit Kopf um die Theme-Seiten, dunkel wird nur dieser Bereich */
 .mt-frame { max-width: 80rem; margin: var(--mgd-ui-space-4) 0; padding: var(--mgd-ui-space-4); background: var(--mgd-ui-surface); border: 1px solid var(--mgd-ui-border); border-radius: 18px; }
 .mt-frame .mgd-ui-head { margin-top: 0; }
-/* gewählter Umschalter bleibt unter der Maus lesbar */
-.mgd-ui .mgd-ui-mode button[aria-pressed="true"]:hover { color: var(--mgd-ui-brand-on-gold); }
 .mt-frame .mtadm { max-width: none; margin: 0; padding: 0; background: transparent; }
 .mt-frame .mtadm + .mtadm { margin-top: var(--mgd-ui-space-3); }
 /* WP Reiter im Rahmen */
