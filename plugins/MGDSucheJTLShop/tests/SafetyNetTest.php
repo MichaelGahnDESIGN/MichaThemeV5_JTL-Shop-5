@@ -144,10 +144,10 @@ $enhancer = $makeEnhancer($makePlugin(), $makeDatabase(false));
 $check('Normalfall: kein Fehler', $survives(static fn () => $enhancer->inject(['document' => $document])));
 $check('Normalfall: Assets und Hinweis eingefügt', str_contains($document->html, 'mgd-search.css') && str_contains($document->html, '?m=7'));
 $check('Normalfall: nichts gemeldet', $errors === []);
-// Suchformular gehört dem Theme, da darf nix rein
+// Suchformular gehört dem Theme, da darf nix rein (nur X verschieben ist ok)
 $check('Normalfall: kein Text am Suchfeld', !str_contains($document->html, 'field-hint'));
 $searchJs = (string) file_get_contents($pluginDir . '/frontend/js/mgd-search.js');
-$check('JS fasst das Suchfeld nicht an', !str_contains($searchJs, 'insertAdjacent') && !str_contains($searchJs, 'querySelector') && !str_contains($searchJs, 'createElement'));
+$check('JS fügt am Suchfeld nichts ein', !str_contains($searchJs, 'insertAdjacent') && !str_contains($searchJs, 'innerHTML') && !str_contains($searchJs, 'textContent') && !str_contains($searchJs, 'appendChild') && !str_contains($searchJs, 'createElement'));
 $check('CSS ohne Suchfeld-Hinweis', !str_contains((string) file_get_contents($pluginDir . '/frontend/css/mgd-search.css'), 'field-hint'));
 
 // Tabs im Backend: Einstellungen, Übersicht (Baukasten), Weitere Plugins

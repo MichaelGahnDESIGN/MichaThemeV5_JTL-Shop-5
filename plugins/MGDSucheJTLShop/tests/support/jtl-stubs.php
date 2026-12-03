@@ -88,3 +88,18 @@ namespace {
         define('HOOK_SMARTY_OUTPUTFILTER', 140);
     }
 }
+
+// Attrappe Baukasten Setup (Domain-Prüfung in boot)
+namespace Plugin\MGDSucheJTLShop\Kit\Platform\Jtl {
+    final class Setup
+    {
+        public static function answerVerify(): void
+        {
+        }
+
+        public static function isBackend(): bool
+        {
+            return false;
+        }
+    }
+}

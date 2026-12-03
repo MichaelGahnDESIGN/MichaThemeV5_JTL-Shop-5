@@ -31,7 +31,12 @@ final class Bootstrap extends Bootstrapper
     {
         parent::boot($dispatcher);
         // Konto verbinden: Domain-Prüfung /?mgd_verify=… beantworten (Baukasten 1.20)
-        \Plugin\MGDSucheJTLShop\Kit\Platform\Jtl\Setup::answerVerify();
+        // eigenes try, darf den Shop nie umwerfen
+        try {
+            \Plugin\MGDSucheJTLShop\Kit\Platform\Jtl\Setup::answerVerify();
+        } catch (\Throwable $e) {
+            $this->logFailure($e);
+        }
 
         // Sicherheitsnetz: Fehler im Plugin schaltet nur das Plugin ab, nicht den Shop
         try {

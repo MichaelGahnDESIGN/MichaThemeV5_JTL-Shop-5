@@ -42,6 +42,17 @@ final class SearchConfig
         return $this->value('mgd_search_display', 'cards') === 'compact' ? 'compact' : 'cards';
     }
 
+    // Suchfeld Breite in px, 0 = ohne Limit
+    public function maximumWidth(): int
+    {
+        $width = filter_var($this->value('mgd_search_max_width', '600'), FILTER_VALIDATE_INT);
+        if ($width === false) {
+            return 600;
+        }
+
+        return $width <= 0 ? 0 : max(200, min(2000, $width));
+    }
+
     public function accentColor(): string
     {
         $color = $this->value('mgd_search_accent_color', '#5b4de3');

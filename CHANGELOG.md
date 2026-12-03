@@ -2,6 +2,11 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## MGD Suche 2.5.5 (03.12.2026)
+
+- Neu: Einstellung „Maximale Breite des Suchfelds“, Standard 600 px (0 = ohne Limit).
+- Fix: Das X zum Leeren des Suchfelds liegt nicht mehr auf dem Such-Button.
+
 ## [2.5.0] - 2026-12-03
 
 - Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.
