@@ -2,7 +2,7 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
-## MGD Suche (noch nicht veröffentlicht)
+## MGD Suche 2.5.6 (noch nicht veröffentlicht)
 
 - Fix: Die Merkmal-Hinweise erscheinen jetzt wirklich auf der Suchseite (vorher scheiterte die Ausgabe still).
 - Fix: Im JTL-Systemlog stehen keine vollen Server-Pfade mehr, nur noch Dateinamen.
