@@ -6,7 +6,8 @@ namespace Plugin\MichaThemeV5\Admin;
 
 use JTL\Plugin\PluginInterface;
 use JTL\Shop;
-use MichaThemeV5\Plugin\FieldRenderer;
+use MichaThemeV5\Plugin\{FieldRenderer, PageRenderer};
+use Plugin\MichaThemeV5\Kit\Ui\Look;
 use Plugin\MichaThemeV5\Support\{Perms, Redirect};
 
 defined('PFAD_ROOT') || exit;
@@ -38,6 +39,9 @@ abstract class Page
         'bad_token' => ['err', 'Die Sitzung ist abgelaufen oder das Formular war ungültig. Bitte versuchen Sie es noch einmal.'],
         'no_template' => ['err', 'Das Template MichaThemeV5 ist nicht installiert. Bitte zuerst auf der Info-Seite einrichten.'],
     ];
+
+    // kurzer Satz im Kopf je Tab
+    public const INTROS = ['settings' => 'Farben, Schrift und Layout vom Template', 'license' => 'Lizenzcode für das Template', 'catalog' => 'Weitere Plugins', 'updates' => 'Updates', 'info' => 'Template einrichten, sichern und prüfen'];
 
     /** Pro Aufruf Scripts und Styles nur einmal ausgeben (JTL rendert fünf Tabs nacheinander). */
     private static bool $assetsDone = false;
@@ -147,4 +151,18 @@ abstract class Page
 
     /** Fertige Ausgabe eines Tabs. */
     abstract public function render(): string;
+
+    // Tab mit Kopf + Hell/Dunkel Umschalter (einheitliches MGD Design)
+    public function framed(): string
+    {
+        return self::frameTab($this->tabName(), self::INTROS[$this->tabKey()] ?? '', $this->render());
+    }
+
+    // auch für Tabs ohne Page Klasse (Demo-Inhalte)
+    public static function frameTab(string $title, string $intro, string $body): string
+    {
+        $v = (string) (require dirname(__DIR__) . '/Generated/version.php')['version'];
+
+        return Look::inline() . PageRenderer::frame('MichaThemeV5 · ' . $title, 'Version ' . $v . ($intro !== '' ? ' · ' . $intro : ''), Look::modeSwitch(), $body);
+    }
 }

@@ -7,5 +7,5 @@ namespace Plugin\MichaThemeV5\Kit;
 // Stand vom Baukasten (= Plattform-Version beim Bau). MGD Tools: neuester Stand besitzt das Menü
 final class KitInfo
 {
-    public const VERSION = '1.20.0';
+    public const VERSION = '1.21.6';
 }

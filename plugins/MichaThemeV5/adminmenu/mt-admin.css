@@ -1,16 +1,21 @@
-/* Schrift Inter lokal (OFL), siehe fonts/LICENSE-inter.txt */
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122; }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/inter-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122; }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113; }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/inter-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113; }
-/* MichaThemeV5 Plugin-Oberfläche - Hell/Dunkel, ohne Framework, ohne CDN. Eigener Hintergrund, damit es im hellen und dunklen Admin gleich lesbar ist. */
-.mtadm { --bg: #f6f7f9; --card: #ffffff; --text: #1d2125; --muted: #4a5159; --line: #8a9099; --soft: #dfe3e8; --accent: #a8101a; --accent-ink: #ffffff; --focus: #1d2125; --ok: #0b5e2a; --warn: #8a4b00; --bad: #a40c1e;
-  box-sizing: border-box; max-width: 78rem; margin: 1rem 0; padding: 1rem; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.5; border-radius: 12px; scroll-padding-bottom: 7rem; }
-@media (prefers-color-scheme: dark) {
-  .mtadm { --bg: #17181b; --card: #202226; --text: #ececee; --muted: #b9bdc4; --line: #8a9099; --soft: #34373d; --accent: #ff7a80; --accent-ink: #1a0608; --focus: #ffffff; --ok: #6fd391; --warn: #f0b35a; --bad: #ff8d98; }
-}
+/* MichaThemeV5 Plugin-Oberfläche - einheitliches MGD-Design (Baukasten 1.21), Farben nur aus mgd-tokens.css, Hell/Dunkel über .mgd-ui */
+.mtadm { --bg: var(--mgd-ui-surface); --card: var(--mgd-ui-bg); --text: var(--mgd-ui-text); --muted: var(--mgd-ui-text-muted); --line: var(--mgd-ui-border-strong); --soft: var(--mgd-ui-border); --accent: var(--mgd-ui-accent); --accent-ink: var(--mgd-ui-on-accent); --focus: var(--mgd-ui-focus); --ok: var(--mgd-ui-success); --warn: var(--mgd-ui-warning); --bad: var(--mgd-ui-danger);
+  box-sizing: border-box; max-width: 78rem; margin: 1rem 0; padding: 1rem; background: var(--bg); color: var(--text); font-family: var(--mgd-ui-font-sans); font-size: 15px; line-height: 1.5; border-radius: 16px; scroll-padding-bottom: 7rem; }
+/* Rahmen mit Kopf um die Theme-Seiten, dunkel wird nur dieser Bereich */
+.mt-frame { max-width: 80rem; margin: var(--mgd-ui-space-4) 0; padding: var(--mgd-ui-space-4); background: var(--mgd-ui-surface); border: 1px solid var(--mgd-ui-border); border-radius: 18px; }
+.mt-frame .mgd-ui-head { margin-top: 0; }
+.mt-frame .mtadm { max-width: none; margin: 0; padding: 0; background: transparent; }
+.mt-frame .mtadm + .mtadm { margin-top: var(--mgd-ui-space-3); }
+/* WP Reiter im Rahmen */
+.mt-frame .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: var(--mgd-ui-space-1); margin: 0 0 var(--mgd-ui-space-4); padding: 0; border-bottom: 1px solid var(--mgd-ui-border); }
+.mt-frame .nav-tab-wrapper a.nav-tab:not(.button) { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 var(--mgd-ui-space-4); background: transparent; border: 0; border-bottom: 3px solid transparent; color: var(--mgd-ui-text); }
+.mt-frame .nav-tab-wrapper a.nav-tab:not(.button):hover { background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); }
+.mt-frame .nav-tab-wrapper a.nav-tab-active:not(.button) { border-bottom-color: var(--mgd-ui-accent); color: var(--mgd-ui-heading); font-weight: 700; }
+/* Hinweise von WP immer lesbar */
+.mt-frame .notice { margin: 0 0 var(--mgd-ui-space-4); background: var(--mgd-ui-bg); color: var(--mgd-ui-text); }
+.mt-frame .notice p { color: var(--mgd-ui-text); }
 .mtadm *, .mtadm *::before, .mtadm *::after { box-sizing: border-box; }
-.mtadm h2, .mtadm h3 { color: var(--text); }
+.mtadm h2, .mtadm h3 { color: var(--mgd-ui-heading); }
 .mtadm h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.3; }
 .mtadm h3 { margin: 0; font-size: 1.05rem; }
 .mtadm label, .mtadm legend, .mtadm summary, .mtadm th, .mtadm td, .mtadm p, .mtadm li { color: inherit; }
@@ -18,16 +23,21 @@
 /* doppelte Klasse = stärker als die Fokus-Regeln des WordPress-Admins, ohne !important */
 .mtadm.mtadm :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .mtadm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.mtadm-toolbar { display: grid; grid-template-columns: minmax(14rem, 2fr) auto auto; gap: 1rem; align-items: end; margin-bottom: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--soft); border-radius: 10px; }
+.mtadm-toolbar { display: grid; grid-template-columns: minmax(14rem, 2fr) auto auto; gap: 1rem; align-items: end; margin-bottom: 1rem; padding: 1rem; background: var(--card); border: 1px solid var(--soft); border-radius: 16px; box-shadow: var(--mgd-ui-shadow-sm); }
 .mtadm-toolbar fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .mtadm-toolbar legend { padding: 0; font-weight: 600; margin-bottom: .25rem; }
 .mtadm-toolbar label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
 .mtadm-search label { display: block; font-weight: 600; margin-bottom: .25rem; min-height: 0; }
 .mtadm-search input { width: 100%; }
 .mtadm-count { grid-column: 1 / -1; margin: 0; min-height: 1.4em; color: var(--muted); }
-.mtadm input[type=text], .mtadm input[type=url], .mtadm input[type=search], .mtadm input[type=password], .mtadm select, .mtadm textarea { width: 100%; max-width: 40rem; min-height: 44px; padding: .5rem .75rem; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.mtadm input[type=text], .mtadm input[type=url], .mtadm input[type=search], .mtadm input[type=password], .mtadm select, .mtadm textarea { width: 100%; max-width: 40rem; min-height: 44px; padding: .5rem .75rem; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--mgd-ui-radius-md); font: inherit; }
 .mtadm textarea { max-width: 50rem; }
 .mtadm input[type=checkbox], .mtadm input[type=radio] { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+/* Häkchen + Punkte auch im dunklen lesbar (WP malt sonst weiss/blau) */
+.mtadm input[type=checkbox], .mtadm input[type=radio] { background-color: var(--card); border-color: var(--line); }
+.mtadm input[type=checkbox]:checked, .mtadm input[type=radio]:checked { background-color: var(--accent); border-color: var(--accent); }
+.mtadm input[type=radio]:checked::before { background-color: var(--accent-ink); }
+.mtadm select { appearance: auto; -webkit-appearance: auto; }
 .mtadm input[type=range] { width: min(24rem, 100%); min-height: 44px; accent-color: var(--accent); }
 .mtadm-range { display: flex; align-items: center; gap: .75rem; }
 .mtadm-range output { min-width: 4ch; font-variant-numeric: tabular-nums; }
@@ -36,7 +46,7 @@
 .mtadm-nav a { display: flex; align-items: center; min-height: 44px; padding: .25rem .75rem; color: var(--text); text-decoration: none; border: 1px solid transparent; border-radius: 8px; }
 .mtadm-nav a:hover { background: var(--soft); }
 .mtadm-nav a[aria-current] { background: var(--card); border-color: var(--line); font-weight: 700; box-shadow: inset 4px 0 0 var(--accent); }
-.mtadm-group, .mtadm-card { margin: 0 0 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--soft); border-radius: 10px; }
+.mtadm-group, .mtadm-card { margin: 0 0 var(--mgd-ui-space-5); padding: var(--mgd-ui-space-5); background: var(--card); border: 1px solid var(--soft); border-radius: 16px; box-shadow: var(--mgd-ui-shadow-sm); }
 .mtadm-ghelp, .mtadm-intro, .mtadm-help, .mtadm-meta { color: var(--muted); margin: .25rem 0; }
 .mtadm-reset-group { margin: .5rem 0 1rem; }
 .mtadm-field { padding: 1rem 0; border-top: 1px solid var(--soft); }
@@ -47,15 +57,23 @@
 .mtadm-badge--soft { border-color: var(--line); color: var(--muted); }
 .mtadm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .35rem; }
 .mtadm-hint { color: var(--muted); font-size: .875rem; }
-.mtadm-btn, .mtadm-primary, a.mtadm-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; font: inherit; font-weight: 600; border-radius: 8px; cursor: pointer; text-decoration: none; }
-.mtadm-btn { background: var(--card); color: var(--text); border: 1px solid var(--line); }
-.mtadm-btn:hover { background: var(--soft); }
+/* Basic_BTN wie mgd-ui-btn, Hauptknopf rot */
+.mtadm-btn, .mtadm-primary, a.mtadm-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--mgd-ui-space-5); font: inherit; font-weight: 600; border-radius: var(--mgd-ui-radius-md); cursor: pointer; text-decoration: none; }
+.mtadm-btn { background: var(--card); color: var(--mgd-ui-heading); border: 1px solid var(--line); }
+.mtadm-btn:hover { background: var(--bg); border-color: var(--mgd-ui-heading); }
 .mtadm-primary, a.mtadm-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
-.mtadm-primary:hover { filter: brightness(.92); }
+.mtadm-primary:hover { background: var(--mgd-ui-accent-hover); border-color: var(--mgd-ui-accent-hover); }
+.mtadm-btn--danger { color: var(--bad); border-color: var(--bad); }
+.mtadm-note--ok { border-left-color: var(--ok); }
+.mtadm-note--err { border-left-color: var(--bad); }
+/* Links die wie Knopf oder Reiter aussehen, stärker als die Link-Farbe aus mgd-ui.css */
+.mt-frame .mtadm a.mtadm-primary:not(.button), .mt-frame .mtadm a.mtadm-primary:not(.button):hover { color: var(--mgd-ui-on-accent); }
+.mt-frame .mtadm .mtadm-nav a:not(.button) { color: var(--mgd-ui-text); }
+.mt-frame .mtadm .mtadm-nav a[aria-current]:not(.button) { color: var(--mgd-ui-heading); }
 .mtadm-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .mtadm-clear { margin-top: .5rem; }
 .mtadm .mt-cp { margin-top: .75rem; }
-.mtadm-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
+.mtadm-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--mgd-ui-shadow-md); }
 .mtadm-dirty { margin: 0; font-weight: 600; }
 .mtadm-empty, .mtadm-note { padding: .75rem 1rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: 8px; }
 .mtadm-status { border-left: 6px solid var(--line); }
@@ -75,6 +93,10 @@
 .mtadm-log { max-height: 24rem; overflow: auto; padding: .75rem; white-space: pre-wrap; background: var(--bg); border: 1px solid var(--soft); border-radius: 8px; font: inherit; font-size: .875rem; }
 .mtadm-errors { margin: 0 0 1rem; padding: .75rem 1rem; background: var(--card); border: 2px solid var(--bad); border-radius: 8px; }
 .mtadm-errors h2 { color: var(--bad); font-size: 1.05rem; }
+@media (max-width: 782px) {
+  .mt-frame { padding: var(--mgd-ui-space-3); }
+  .mtadm-actions { flex-direction: column; align-items: stretch; }
+}
 @media (max-width: 900px) {
   .mtadm-layout { grid-template-columns: 1fr; }
   .mtadm-nav ul { position: static; display: flex; flex-wrap: wrap; }

@@ -14,7 +14,7 @@ if (!defined('PFAD_ROOT') || !isset($oPlugin) || !$oPlugin instanceof PluginInte
 require_once dirname(__DIR__) . '/src/autoload.php';
 
 try {
-    echo (new \Plugin\MichaThemeV5\Admin\LicensePage($oPlugin))->render();
+    echo (new \Plugin\MichaThemeV5\Admin\LicensePage($oPlugin))->framed();
 } catch (\Throwable $e) {
     // Fehler im Tab darf die Admin-Seite nicht kippen
     echo '<div class="alert alert-warning" role="alert">Dieser Bereich konnte gerade nicht geladen werden. Der Shop läuft normal weiter.</div>';

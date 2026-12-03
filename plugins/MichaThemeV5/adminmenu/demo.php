@@ -22,7 +22,8 @@ try {
         new \MichaThemeV5\Plugin\DemoStoreJtl($container->getDB(), PFAD_ROOT, $container->getCache()),
         dirname(__DIR__) . '/src/Generated/demo-data'
     );
-    echo \MichaThemeV5\Plugin\DemoPage::render($importer, $_SERVER['REQUEST_METHOD'] ?? 'GET', $_POST);
+    $mtBody = \MichaThemeV5\Plugin\DemoPage::render($importer, $_SERVER['REQUEST_METHOD'] ?? 'GET', $_POST);
+    echo \Plugin\MichaThemeV5\Admin\Page::frameTab('Demo-Inhalte', 'Beispielartikel anlegen und wieder entfernen', $mtBody);
 } catch (\Throwable $e) {
     // Fehler im Tab darf die Admin-Seite nicht kippen
     echo '<div class="alert alert-warning" role="alert">Dieser Bereich konnte gerade nicht geladen werden. Der Shop läuft normal weiter.</div>';
