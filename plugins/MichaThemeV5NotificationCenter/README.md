@@ -19,6 +19,12 @@ Zeigt im Shop eine Glocke mit Meldungen. Es gibt öffentliche Meldungen für all
 
 Das Plugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de. Gesendet werden nur Plugin, Version, Shopsystem, Domain und eine zufällige ID. Der Schalter „Installation melden“ ist in der Übersicht und lässt sich abschalten. Meldungen und Empfänger bleiben in deiner Shop-Datenbank.
 
+## Neu in 2.5.5
+
+- Oben im Plugin siehst du den MGD-Kopf mit Hell, Dunkel und Automatisch.
+- Darunter steht, welche Lizenz aktiv ist.
+- Meldungen und Einstellungen findest du wie gewohnt in den Reitern.
+
 ## Änderungen
 
 Siehe [CHANGELOG.md](CHANGELOG.md).
