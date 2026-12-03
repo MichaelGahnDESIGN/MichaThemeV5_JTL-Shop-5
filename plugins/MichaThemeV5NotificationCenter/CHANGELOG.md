@@ -1,5 +1,9 @@
 # Änderungen – MGD Notification Center (JTL-Shop 5)
 
+## [2.5.5] - 2026-12-03
+
+- Einheitlicher MGD-Seitenkopf und neue Lizenzkarte, Baukasten 1.22.0.
+
 ## [2.5.4] - 2026-12-03
 
 - Ruhigeres MGD-Design ohne KI-Look, eigene Primärfarbe auf Knöpfen und Links hell und dunkel lesbar (Baukasten 1.21.9).
