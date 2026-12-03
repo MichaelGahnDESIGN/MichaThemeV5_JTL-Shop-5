@@ -43,6 +43,9 @@
 .mtadm input[type=checkbox]:checked, .mtadm input[type=radio]:checked { background-color: var(--accent); border-color: var(--accent); }
 .mtadm input[type=radio]:checked::before { background-color: var(--accent-ink); }
 .mtadm select { appearance: auto; -webkit-appearance: auto; }
+/* Auswahlfelder unter Maus/Fokus - WP malt die sonst fast schwarz, doppelte Klasse = stärker */
+.mtadm.mtadm select:hover, .mtadm.mtadm select:focus, .mtadm.mtadm select:active { background-color: var(--card); color: var(--text); border-color: var(--mgd-ui-heading); box-shadow: none; }
+.mtadm.mtadm select:disabled { background-color: var(--soft); color: var(--muted); border-color: var(--line); }
 .mtadm input[type=range] { width: min(24rem, 100%); min-height: 44px; accent-color: var(--accent); }
 .mtadm-range { display: flex; align-items: center; gap: .75rem; }
 .mtadm-range output { min-width: 4ch; font-variant-numeric: tabular-nums; }
