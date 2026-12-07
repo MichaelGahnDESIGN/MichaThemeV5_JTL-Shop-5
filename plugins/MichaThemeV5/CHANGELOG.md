@@ -1,5 +1,10 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.2] - 2026-12-07
+
+- Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.
+- Gemeinsamer MGD-Baukasten 1.22.7.
+
 ## [2.5.1] - 2026-12-03
 
 - Die Einstellungsseiten haben jetzt denselben Seitenkopf wie alle MGD-Plugins, mit Logo und Hell-Dunkel-Schalter.
