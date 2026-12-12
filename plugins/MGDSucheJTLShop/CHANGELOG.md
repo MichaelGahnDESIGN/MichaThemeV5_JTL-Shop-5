@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.5.7] - 2026-12-12
+
+- Baukasten 1.23.0: Aufräumarbeiten. Bei JTL-Shop ändert sich nur die Baukasten-Nummer.
+
 ## 2.5.6 (03.12.2026)
 
 - Fix: Die Merkmal-Hinweise erscheinen jetzt auf der Suchseite.

@@ -1,5 +1,9 @@
 # Änderungen – MGD Notification Center (JTL-Shop 5)
 
+## [2.5.6] - 2026-12-12
+
+- Baukasten 1.23.0: Aufräumarbeiten. Bei JTL-Shop ändert sich nur die Baukasten-Nummer.
+
 ## [2.5.5] - 2026-12-03
 
 - Einheitlicher MGD-Seitenkopf und neue Lizenzkarte, Baukasten 1.22.1.

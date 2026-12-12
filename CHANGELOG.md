@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.3] - 2026-12-12
+
+- Baukasten 1.23.0: Aufräumarbeiten. Bei JTL-Shop ändert sich nur die Baukasten-Nummer.
+
 ## [2.5.2] - 2026-12-07
 
 - Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.
