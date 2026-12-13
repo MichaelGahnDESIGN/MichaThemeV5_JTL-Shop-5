@@ -15,5 +15,7 @@ $html = Page::frameTab('Einstellungen', 'Farben <&> Schrift', '<p id="inhalt">In
 $ok('ein Kopf mit Logo-Kachel', substr_count($html, '<header') === 1 && substr_count($html, '<svg class="mgd-tools-mark mgd-ui-mark"') === 1);
 $ok('Titel + Satz escaped, mit Version', str_contains($html, '<h1>MichaThemeV5 Einstellungen</h1>') && preg_match('~<p>Farben &lt;&amp;&gt; Schrift\. Version \d+\.\d+\.\d+</p>~', $html) === 1);
 $ok('Hell/Dunkel Umschalter im Kopf', preg_match('~<header[^>]*>.*?class="mgd-ui-mode.*?</header>~s', $html) === 1);
-$ok('Inhalt im Rahmen hinter dem Kopf', str_contains($html, '<div class="mt-frame mgd-ui">') && strpos($html, 'id="inhalt"') > strpos($html, '</header>') && str_ends_with($html, '</div>'));
+// ab Kit 1.24.0 hängt hinter dem Rahmen ein kleines Script (Busy-Knopf)
+$ohneScript = preg_replace('~<script>(?:(?!<script>).)*</script>$~s', '', $html);
+$ok('Inhalt im Rahmen hinter dem Kopf', str_contains($html, '<div class="mt-frame mgd-ui">') && strpos($html, 'id="inhalt"') > strpos($html, '</header>') && str_ends_with($ohneScript, '</div>'));
 exit($fails === 0 ? 0 : 1);
