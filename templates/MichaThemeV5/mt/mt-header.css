@@ -1,0 +1,158 @@
+/* Header MichaThemeV5 (JTL) - Logo | grosse Suche | Symbole, Menue in eigener Zeile. Nach mt-jtl.css laden.
+   Nur --mt-* Variablen, Gewichte 400/700, keine Streifen. */
+
+/*Glass-Effekt Header, Menues bleiben voll deckend */
+header.d-print-none {
+  --mt-hdr-bg: var(--mt-header-bg, var(--mt-surface));
+  background: var(--mt-hdr-bg);
+  border-bottom: 1px solid var(--mt-border);
+}
+/* nur Desktop: backdrop-filter macht sonst das Handy-Menue (position fixed im Header) kaputt */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (min-width: 992px) {
+    :root[data-mt-sticky="1"] header.d-print-none {
+      background: color-mix(in srgb, var(--mt-hdr-bg) 86%, transparent);
+      -webkit-backdrop-filter: saturate(1.4) blur(16px);
+      backdrop-filter: saturate(1.4) blur(16px);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-mt-sticky="1"] header.d-print-none { background: var(--mt-hdr-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Menuezeile am Desktop durchsichtig, Handy-Menue bleibt voll deckend */
+@media (min-width: 992px) { header .navbar-collapse, header .nav-mobile-body { background: transparent; } }
+@media (max-width: 991.98px) { header .navbar-collapse, header .nav-mobile-body { background: var(--mt-surface); } }
+
+/* Logo */
+header #logo .navbar-brand { display: inline-flex; align-items: center; gap: .75rem; padding: 0; margin: 0; }
+header #shop-logo { height: var(--mt-logo-height, 40px); width: auto; max-width: 220px; object-fit: contain; }
+/* Wortmarke, wenn noch das NOVA-Standardlogo hinterlegt ist */
+.mt-wordmark { font-family: var(--mt-font-heading, var(--mt-font-body)); font-size: 1.375rem; font-weight: 700; line-height: 1; letter-spacing: -.01em; color: var(--mt-text); white-space: nowrap; }
+
+/* Suche - ein ruhiges Feld, Lupe innen */
+header .main-search-wrapper .search-wrapper,
+header #search .search-wrapper { width: 100%; }
+header .search-wrapper .input-group {
+  flex-wrap: nowrap; align-items: center; height: 48px;
+  background: var(--mt-surface-2); border: 1px solid var(--mt-border); border-radius: calc(var(--mt-r) * 1.5);
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+header .search-wrapper .input-group:hover { border-color: var(--mt-border-strong); }
+header .search-wrapper .input-group:focus-within { background: var(--mt-surface); border-color: var(--mt-focus); box-shadow: 0 0 0 3px var(--mt-accent-subtle); }
+header .search-wrapper .twitter-typeahead { flex: 1 1 auto; min-width: 0; }
+header .search-wrapper .form-control,
+header .search-wrapper .form-control:focus,
+header .search-wrapper .tt-input {
+  height: 46px; border: 0; border-radius: calc(var(--mt-r) * 1.5) 0 0 calc(var(--mt-r) * 1.5); background: transparent !important;
+  padding: 0 .75rem 0 1.125rem; font-size: var(--mt-text-md); outline: 0; box-shadow: none;
+}
+header .search-wrapper .twitter-typeahead .tt-hint { background: transparent !important; }
+header .search-wrapper .input-group-append { margin: 0; height: 100%; }
+header .search-wrapper .input-group-append .btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 46px; padding: 0;
+  background: transparent; border: 0; border-radius: 0 calc(var(--mt-r) * 1.5) calc(var(--mt-r) * 1.5) 0; color: var(--mt-text-muted);
+}
+header .search-wrapper .input-group-append .btn:hover { color: var(--mt-accent-text); background: transparent; }
+header .search-wrapper .input-group-append .btn:focus-visible { outline: var(--mt-focus-width) solid var(--mt-focus); outline-offset: -4px; }
+header .search-wrapper .form-clear { right: 52px; }
+
+/* Symbolleiste rechts */
+header .nav-icons { align-items: center; gap: .125rem; flex-wrap: nowrap; }
+header .nav-icons > .nav-item { display: flex; align-items: center; }
+header .nav-icons > .nav-item > .nav-link,
+header .nav-icons .mt-hdr-btn,
+header .nav-icons .mt-mode-toggle--icon {
+  min-width: 44px; height: 44px; padding: 0 .625rem; border-radius: var(--mt-r); color: var(--mt-text);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; transition: background-color .15s ease, color .15s ease;
+}
+header .nav-icons > .nav-item > .nav-link:hover,
+header .nav-icons .mt-hdr-btn:hover,
+header .nav-icons .mt-mode-toggle--icon:hover { background: var(--mt-surface-2); color: var(--mt-text); }
+header .nav-icons .fas, header .nav-icons .mt-hdr-ico, header .nav-icons .mt-mode-toggle--icon svg { font-size: 1.125rem; width: 20px; height: 20px; }
+header .nav-icons .language-dropdown > .nav-link { font-size: var(--mt-text-sm); font-weight: 700; padding-inline: .5rem; }
+header .nav-icons .dropdown-toggle::after { margin-left: .25rem; opacity: .6; }
+header .nav-icons > .nav-item > .nav-link:active, header .nav-icons .mt-hdr-btn:active { background: var(--mt-border); }
+/* Warenkorb mit Betrag, leicht abgesetzt */
+header .cart-icon-dropdown > .nav-link { background: var(--mt-surface-2); padding-inline: .875rem; margin-left: .375rem; }
+header .cart-icon-dropdown > .nav-link:hover { background: var(--mt-border); }
+header .cart-icon-dropdown .cart-icon-dropdown-price { font-size: var(--mt-text-sm); }
+header .nav-icons .fa-sup { top: 2px; right: 0; min-width: 18px; height: 18px; line-height: 18px; font-size: 11px; border-radius: 9px; }
+
+/* Desktop: zwei Zeilen */
+@media (min-width: 992px) {
+  header .hide-navbar { padding-block: .875rem; }
+  header .hide-navbar .navbar {
+    display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(20rem, 42rem) minmax(max-content, 1fr);
+    column-gap: 2rem; align-items: center; padding: 0;
+  }
+  header .hide-navbar .nav-logo-wrapper, header .hide-navbar .main-search-wrapper, header .hide-navbar .nav-icons-wrapper { padding: 0; }
+  header .hide-navbar .main-search-wrapper { justify-self: stretch; }
+  header .hide-navbar .toggler-logo-wrapper { display: flex; align-items: center; }
+  /* zentriert: NOVA sortiert Suche | Logo | Symbole */
+  :root[data-mt-header="centered"] header .hide-navbar .nav-logo-wrapper { justify-self: center; margin: 0 !important; }
+  :root[data-mt-header="centered"] header .hide-navbar .main-search-wrapper { max-width: 26rem; }
+
+  /* kompakt = eine Zeile (NOVA ohne eigene Menuezeile), alles mittig statt unten */
+  :root[data-mt-header="compact"] header.d-print-none > .container-fluid,
+  :root[data-mt-header="compact"] header.d-print-none > .container { display: flex; align-items: center; gap: 1.5rem; }
+  :root[data-mt-header="compact"] header.d-print-none > div > .navbar { flex: 1 1 auto; align-items: center !important; padding-block: .5rem; }
+  :root[data-mt-header="compact"] header #search { width: clamp(14rem, 22vw, 22rem); }
+  :root[data-mt-header="compact"] header .navbar-nav > .nav-item > .nav-link { margin-block: 0; }
+
+  /* Menuezeile */
+  header .hide-navbar + div { border-top: 1px solid var(--mt-border); }
+  header .hide-navbar + div > .navbar { padding: 0; min-height: 48px; }
+  /* NOVA haelt unten 24px fuer den Scrollbalken frei - weg damit, Balken unsichtbar */
+  header .hide-navbar + div .nav-scrollbar-inner { padding-bottom: 0; scrollbar-width: none; }
+  header .hide-navbar + div .nav-scrollbar-inner::-webkit-scrollbar { display: none; }
+  header .hide-navbar + div #mainNavigation { min-height: 0; }
+  header .navbar-nav > .nav-item > .nav-link {
+    padding: .5rem .875rem; margin-block: .25rem; border-radius: var(--mt-r);
+    font-weight: 400; color: var(--mt-text); transition: background-color .15s ease, color .15s ease;
+  }
+  header .navbar-nav > .nav-item > .nav-link::before { display: none; }
+  header .navbar-nav > .nav-item:hover > .nav-link, header .navbar-nav > .nav-item > .nav-link:focus-visible { background: var(--mt-surface-2); color: var(--mt-text); }
+  header .navbar-nav > .nav-item.active > .nav-link { font-weight: 700; color: var(--mt-text); }
+  header .navbar-nav > .nav-item > .nav-link:focus-visible { outline: var(--mt-focus-width) solid var(--mt-focus); outline-offset: -2px; }
+  header .nav-scrollbar-arrow.left { background: linear-gradient(to right, var(--mt-hdr-bg) 55%, transparent); }
+  header .nav-scrollbar-arrow.right { background: linear-gradient(to left, var(--mt-hdr-bg) 55%, transparent); }
+  /* Mega-Menue */
+  header .dropdown-full > .dropdown-menu { border-radius: 0 0 var(--mt-r-lg) var(--mt-r-lg); border-top: 1px solid var(--mt-border); }
+}
+
+/* Handy + Tablet: Menue-Knopf | Logo | Symbole, Suche volle Breite darunter */
+@media (max-width: 991.98px) {
+  #jtl-nav-wrapper .hide-navbar { padding: .375rem .75rem; }
+  /* navbar ist bei NOVA eine .row mit -16px Rand */
+  #jtl-nav-wrapper .hide-navbar .navbar { margin-inline: 0; }
+  header .hide-navbar .navbar { display: flex; flex-wrap: wrap; align-items: center; column-gap: .25rem; row-gap: .5rem; padding: 0; }
+  /* mit #id, NOVA setzt hier width 100% bzw. versteckt #search */
+  #jtl-nav-wrapper .hide-navbar .nav-logo-wrapper { order: 1; flex: 1 1 0; width: auto; max-width: none; min-width: 0; padding: 0; }
+  #jtl-nav-wrapper .hide-navbar .nav-icons-wrapper { order: 2; flex: 0 0 auto; width: auto; padding: 0; margin-left: auto; }
+  #jtl-nav-wrapper .hide-navbar .main-search-wrapper { order: 3; flex: 0 0 100%; width: 100%; max-width: 100%; padding: 0 0 .5rem; }
+  #jtl-nav-wrapper .hide-navbar .main-search-wrapper #search { display: block; width: 100%; }
+  #jtl-nav-wrapper .hide-navbar .main-search-wrapper .search-wrapper { max-width: none; }
+  header .toggler-logo-wrapper { display: flex; align-items: center; gap: .25rem; min-width: 0; }
+  header .toggler-logo-wrapper .burger-menu-wrapper { flex: none; margin: 0; padding: 0; width: 44px; height: 44px; }
+  header #logo { min-width: 0; float: none; }
+  header #shop-logo { height: min(var(--mt-logo-height, 40px), 34px); max-width: 150px; }
+  .mt-wordmark { font-size: 1.125rem; }
+  header .nav-icons > .nav-item > .nav-link { padding-inline: .5rem; }
+  header .cart-icon-dropdown > .nav-link { margin-left: .125rem; padding-inline: .625rem; }
+  header .cart-icon-dropdown .cart-icon-dropdown-price { display: none; }
+  header .search-wrapper .input-group { height: 44px; }
+  header .search-wrapper .form-control, header .search-wrapper .tt-input, header .search-wrapper .input-group-append .btn { height: 42px; }
+  /* NOVA-eigene Handy-Suche da? Dann nicht doppelt */
+  header:has(.search-form-wrapper-fixed) .hide-navbar .main-search-wrapper { display: none; }
+}
+@media (max-width: 575.98px) {
+  /* Sprache bleibt (gibts nur hier), nur schmaler */
+  header .nav-icons .language-dropdown > .nav-link { min-width: 40px; padding-inline: .25rem; }
+  header .nav-icons .language-dropdown .dropdown-toggle::after { display: none; }
+  header #shop-logo { max-width: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .search-wrapper .input-group, header .nav-icons .nav-link, header .navbar-nav > .nav-item > .nav-link { transition: none; }
+}

@@ -1,6 +1,20 @@
 {extends file="{$parentTemplateDir}layout/header.tpl"}
 
 {block name='layout-header-head-meta' append}
+    {* Header-Aufbau kommt aus unserem Header-Layout, nicht aus dem NOVA-Schalter (alte Shops haben da oft noch N)
+       classic/centered = Logo | Suche | Symbole + Menue in eigener Zeile, compact = eine Zeile. Muss vor head-resources stehen *}
+    {assign var='mtHdrLayout' value=$Einstellungen.template.mt_header.mt_header_layout|default:'classic'}
+    {if $mtHdrLayout === 'compact'}
+        {$Einstellungen.template.header.menu_single_row = 'N'}
+    {else}
+        {$Einstellungen.template.header.menu_single_row = 'Y'}
+        {if $mtHdrLayout === 'centered'}
+            {$Einstellungen.template.header.menu_logo_centered = 'Y'}
+        {else}
+            {$Einstellungen.template.header.menu_logo_centered = 'N'}
+        {/if}
+        {$Einstellungen.template.header.menu_search_position = 'center'}
+    {/if}
     {include file='snippets/mt-config.tpl'}
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-init.js"></script>
     {if $Einstellungen.template.mt_performance.mt_perf_preload_fonts === 'Y'}
@@ -22,6 +36,7 @@
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-tokens.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-base.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=69a58c9a47f3">
+    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-header.css?v=260g">{* Header 2.6 *}
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.css">
     {if $mtNotificationsAvailable === true && ($Einstellungen.template.mt_notification.mt_notification_placement|default:'none') !== 'none'}
         <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-notification-center.css">
