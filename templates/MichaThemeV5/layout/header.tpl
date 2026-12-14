@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-tokens.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-base.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=69a58c9a47f3">
-    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-header.css?v=260g">{* Header 2.6 *}
+    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-header.css?v=255b">{* Header 2.6 *}
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.css">
     {if $mtNotificationsAvailable === true && ($Einstellungen.template.mt_notification.mt_notification_placement|default:'none') !== 'none'}
         <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-notification-center.css">

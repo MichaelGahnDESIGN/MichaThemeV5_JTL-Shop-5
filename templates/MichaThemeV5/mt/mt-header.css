@@ -84,7 +84,7 @@ header .nav-icons .fa-sup { top: 2px; right: 0; min-width: 18px; height: 18px; l
   header .hide-navbar { padding-block: .875rem; }
   header .hide-navbar .navbar {
     display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(20rem, 42rem) minmax(max-content, 1fr);
-    column-gap: 2rem; align-items: center; padding: 0;
+    column-gap: 2rem; align-items: center; padding: 0; margin-inline: 0;
   }
   header .hide-navbar .nav-logo-wrapper, header .hide-navbar .main-search-wrapper, header .hide-navbar .nav-icons-wrapper { padding: 0; }
   header .hide-navbar .main-search-wrapper { justify-self: stretch; }
@@ -152,6 +152,11 @@ header .nav-icons .fa-sup { top: 2px; right: 0; min-width: 18px; height: 18px; l
   header .nav-icons .language-dropdown .dropdown-toggle::after { display: none; }
   header #shop-logo { max-width: 120px; }
 }
+
+/* kompakt am Handy: NOVA versteckt #search, wir holen sie als Zeile unter Logo/Symbole */
+@media (max-width: 991.98px) {
+  :root[data-mt-header="compact"] header .navbar { position: relative; margin-bottom: 3.75rem; }
+  :root[data-mt-header="compact"] header #search { display: block; position: absolute; left: 0; right: 0; top: 100%; padding: 0 0 .5rem; }}
 
 @media (prefers-reduced-motion: reduce) {
   header .search-wrapper .input-group, header .nav-icons .nav-link, header .navbar-nav > .nav-item > .nav-link { transition: none; }
