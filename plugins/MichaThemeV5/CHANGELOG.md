@@ -1,5 +1,11 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.5] - 2026-12-14
+
+- Neuer Kopfbereich: Logo links, große Suche in der Mitte, Symbole und Warenkorb mit Betrag rechts, Menü in eigener Zeile. Am Handy steht die Suche in voller Breite unter dem Logo.
+- Der Aufbau folgt jetzt der Einstellung „Header-Layout“. Ältere Shops mit dem NOVA-Schalter „Menü in eigener Zeile: Nein“ hatten vorher einen gequetschten Kopf.
+- Ohne eigenes Logo erscheint der Shopname statt des NOVA-Standardlogos.
+
 ## [2.5.4] - 2026-12-13
 
 - Neues Design für MGD Tools: übersichtlicher Lizenz-Bereich mit „Dein Stand“. Baukasten 1.24.0.
