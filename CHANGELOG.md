@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.15] - 2026-12-15
+
+- Hell/Dunkel-Umschalter in den MGD-Seiten mit deutlichem aktiven Knopf: weißer Kreis mit rotem Ring (Baukasten 1.31.0).
+
 ## [2.5.14] - 2026-12-15
 
 - Footer: Vertrauens-Hinweise jetzt oben im Footer als eine Zeile mit feinen Trennlinien und Haken statt einzelner Kästen. Spalten mit fetten Überschriften, Links ruhig in Grau. Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder neben dem MwSt.-Hinweis. Am Handy Vertrauens-Hinweise untereinander, Platz für den Barrierefrei-Knopf.
