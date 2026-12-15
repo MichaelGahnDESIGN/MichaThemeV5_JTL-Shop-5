@@ -2,6 +2,12 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.9] - 2026-12-15
+
+- Behoben: „Konto verbinden“ gibt jetzt Rückmeldung. Der Bestätigen-Link öffnet einen eigenen Tab, die Plugin-Seite bleibt offen und zeigt danach ein Fenster „Erfolgreich verbunden“ (grüner Haken) oder „Upsi“ mit „Noch einmal verbinden“.
+- Behoben: Nach dem Absenden bleibt JTL auf dem richtigen Reiter des Plugins.
+- Behoben: Der Umschalter Hell/Dunkel sieht neben Plugins mit älterem Baukasten richtig aus. Neuer Baukasten 1.29.3.
+
 ## [2.5.8] - 2026-12-15
 
 - Produktseite: Varianten (Größe, Farbe) sind jetzt ruhige Knöpfe statt einer Auswahlliste, mindestens 44 Pixel groß. Nicht lieferbare Varianten bleiben sichtbar, aber durchgestrichen. Neue Template-Einstellung „Varianten als Knöpfe statt Auswahlliste“ (Artikelseite), Standard an.

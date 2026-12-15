@@ -285,8 +285,10 @@ final class Recommendations
         if (self::isTheme($row)) {
             // Theme: Kategorie + Tags fest, nix zum Installieren/Updaten über den Plugin-Weg
             // Ordnername aus dem ZIP (michatheme-v5-woocommerce) und alte Namen (MichaThemeV5), String oder Liste
+            // aus dem Zwischenspeicher kommt schon themeDirs (bereinigt), vom Server themeDir > beides lesen, sonst ist der Ordner nach 15 Min weg
             $dirs = [];
-            foreach (array_slice(is_array($row['themeDir'] ?? null) ? array_values($row['themeDir']) : [$row['themeDir'] ?? null], 0, 10) as $d) {
+            $raw = $row['themeDir'] ?? ($row['themeDirs'] ?? null);
+            foreach (array_slice(is_array($raw) ? array_values($raw) : [$raw], 0, 10) as $d) {
                 if (is_string($d) && preg_match(self::THEME_DIR_RE, $d) === 1 && !in_array(strtolower($d), $dirs, true)) {
                     $dirs[] = strtolower($d);
                 }

@@ -87,18 +87,38 @@ final class Setup
             return '<p>Dieser Bereich kann gerade nicht angezeigt werden. Der Shop läuft normal weiter.</p>';
         }
         if ($tabName === JtlKit::TAB_PLUGINS) {
-            return $kit->recommendationsPage();
+            return self::keepTab($kit->recommendationsPage(), $tabName);
         }
         if ($tabName === JtlKit::TAB_CONFIG) {
-            return $kit->configPage($menuId);
+            return self::keepTab($kit->configPage($menuId), $tabName);
         }
         $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
-        $out = $kit->page($method, $method === 'POST' ? $_POST : [], gmdate('Y-m-d'));
+        // GET: nur das Frisch-Flag der Verbinden-Abfrage durchreichen, Aktionen gehen weiter nur per POST + Token
+        $in = $method === 'POST' ? $_POST : (($_GET['mgd_acc_fresh'] ?? null) === '1' ? ['mgd_acc_fresh' => '1'] : []);
+        $out = $kit->page($method, $in, gmdate('Y-m-d'));
         if ($out['deliver'] !== null) {
             self::sendZip($out['deliver']);
         }
 
-        return $out['html'];
+        return self::keepTab($out['html'], $tabName);
+    }
+
+    /*
+     * Jedes POST-Formular schickt den Reiter mit (cPluginTab, liest JTL im PluginController)
+     * sonst öffnet JTL nach dem Absenden den ersten Reiter > Meldung + "Bestätigen" unsichtbar (Befund Michael 15.12., Konto verbinden)
+     */
+    public static function keepTab(string $html, string $tabName): string
+    {
+        if ($html === '' || $tabName === '') {
+            return $html;
+        }
+        $field = '<input type="hidden" name="cPluginTab" value="' . htmlspecialchars($tabName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">';
+
+        return (string) preg_replace_callback(
+            '#<form\b[^>]*\bmethod=(["\']?)post\1[^>]*>#i',
+            static fn (array $m): string => str_contains($m[0], 'method="dialog"') ? $m[0] : $m[0] . $field,
+            $html
+        );
     }
 
     // Konfiguration nur mit Katalog-Datei, Speicher eigener oder JTL Plugin-Einstellungen
