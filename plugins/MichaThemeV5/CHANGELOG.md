@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.12] - 2026-12-15
+
+- Warenkorb: ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe ohne Umbruch und unter dem Kopf statt darüber, „Zur Kasse“ in Textfarbe, Gewährleistung ohne Streifen, EU-Hinweis in der schmalen Summe untereinander, leerer Warenkorb als ruhiger Kasten, fester Kassen-Streifen am Handy.
+
 ## [2.5.11] - 2026-12-15
 
 - Kategorieseite: großer Titel, Unterkategorien als wischbare Pillen mit Bild, runde Seitenzahlen (aktuelle Seite in Textfarbe), Preis-Regler schwarz-weiß statt NOVA-Gelb.

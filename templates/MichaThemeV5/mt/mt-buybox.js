@@ -92,3 +92,23 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+// Warenkorb Handy-Leiste: weg sobald der echte "Zur Kasse"-Knopf im Bild ist
+(function () {
+  'use strict';
+  var watcher = null;
+  var init = function () {
+    var bar = document.querySelector('[data-mt-cart-bar]');
+    var real = document.querySelector('.checkout-aside .begin-checkout-btn, .wc-proceed-to-checkout .checkout-button, #cart-checkout-btn, [data-mt-cart-proceed]');
+    if (!bar) { return; }
+    // Sticky-Summe/Glas-Effekt fangen position:fixed ein > Leiste direkt in den body
+    if (bar.parentNode !== document.body) { document.body.appendChild(bar); }
+    if (watcher) { watcher.disconnect(); watcher = null; }
+    if (!real || !('IntersectionObserver' in window)) { return; }
+    watcher = new IntersectionObserver(function (e) { bar.classList.toggle('is-away', e[0].isIntersecting); });
+    watcher.observe(real);
+  };
+  init();
+  // Woo klassisch: Warenkorb wird per Ajax neu gebaut > Leiste neu beobachten
+  if (window.jQuery) { window.jQuery(document.body).on('updated_cart_totals', init); }
+})();

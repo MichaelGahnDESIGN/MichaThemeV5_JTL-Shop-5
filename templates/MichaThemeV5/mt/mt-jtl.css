@@ -500,3 +500,59 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
 .noUi-handle { background: var(--mt-surface) !important; border: 2px solid var(--mt-text) !important; box-shadow: none !important; }
 .productlist-filter-headline + .snippets-filter-item, .active-filters .btn, .filter-type-active .btn { border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .content-cats-small .sub-categories { transition: none; } }
+
+/* Warenkorb 2.5.12 - ruhige Zeilen, runde Menge, Summe auf ruhiger Flaeche, Handy-Kassenstreifen */
+.basket .basket-heading { font-size: var(--mt-text-xl); letter-spacing: -.01em; }
+.basket .cart-items-header { border-bottom: 1px solid var(--mt-border); padding-bottom: .5rem; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; color: var(--mt-text-muted) !important; }
+.basket .cart-items-body { padding-block: 1.25rem; border-bottom: 1px solid var(--mt-border); margin-inline: 0; }
+.basket .cart-items-name { font-weight: 600; }
+.basket .cart-items-image img { border-radius: var(--mt-r); }
+/* Menge als Pille */
+.basket .form-counter { border-radius: 999px; min-height: 44px; overflow: hidden; }
+.basket .form-counter .btn { min-width: 44px; border-radius: 999px; }
+.basket .form-counter .form-control { background: transparent; text-align: center; }
+/* Entfernen rund */
+.basket .cart-items-delete-button { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: 0 .875rem; border-radius: 999px; color: var(--mt-text-muted); text-decoration: none; }
+.basket .cart-items-delete-button:hover, .basket .cart-items-delete-button:focus-visible { background: var(--mt-surface-2); color: var(--mt-text); }
+/* Summe: ruhige Flaeche, bleibt beim Scrollen stehen */
+.basket .cart-summary .card-gray { border: 0; border-radius: var(--mt-r-lg); }
+/* EU-Label (Plugin) in der schmalen Summe untereinander, sonst laeuft der Text raus */
+.basket .cart-summary .mgd-eu-notice { grid-template-columns: minmax(0, 1fr); }
+.basket .cart-summary .mgd-eu-notice__image { max-width: 150px; }
+.basket .cart-summary .mgd-eu-notice__copy { min-width: 0; overflow-wrap: anywhere; }
+.basket .cart-summary .basket-summary-total { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--mt-border); }
+.basket .cart-summary .basket-summary .price_label { word-break: normal; overflow-wrap: normal; hyphens: manual; }
+.basket .cart-summary .basket-summary-total .total-sum { font-size: var(--mt-text-xl); }
+/* Summe unter dem Kopf durchschieben statt drueber (NOVA hat z-index 999) */
+.basket .cart-summary.sticky-top { z-index: 1; }
+/* Summenzeilen: Text links, Preis rechts ohne Umbruch (NOVA 7/5-Spalten brechen "Zwischensumme") */
+.basket .cart-summary .basket-summary .row { flex-wrap: nowrap; align-items: baseline; }
+.basket .cart-summary .basket-summary .row > .col-7 { flex: 1 1 auto; max-width: none; min-width: 0; }
+.basket .cart-summary .basket-summary .row > .col-5 { flex: 0 0 auto; max-width: none; width: auto; white-space: nowrap; }
+.basket .cart-summary .mt-warranty { border-left: 0; padding-left: 0; font-size: .8125rem; }
+/* Kasse-Knopf in Textfarbe, Rot bleibt fuer Hinweise */
+.basket #cart-checkout-btn, .mt-cart-bar .mt-cart-bar__btn, .mt-cart-empty .mt-cart-empty__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 1px solid var(--mt-text); border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-weight: 700; }
+.basket #cart-checkout-btn:hover, .basket #cart-checkout-btn:focus-visible, .mt-cart-bar .mt-cart-bar__btn:hover, .mt-cart-empty .mt-cart-empty__btn:hover { background: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); border-color: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); color: var(--mt-bg); }
+/* Gutschein als ruhige Zeile */
+.basket .cart-summary .card-gray:not(.basket-summary) { padding: .25rem 1.25rem; }
+.basket #basket-coupon-form .form-control { border-radius: 999px; min-height: 44px; }
+.basket #basket-coupon-form .btn { border-radius: 999px; }
+
+/* Leerer Warenkorb */
+.mt-cart-empty { max-width: 40rem; margin: 2rem auto; padding: 2.5rem 1.5rem; border: 1px dashed var(--mt-border-strong); border-radius: var(--mt-r-lg); text-align: center; }
+.mt-cart-empty__title { margin: 0 0 1.25rem; font-size: var(--mt-text-xl); font-weight: 700; color: var(--mt-text); }
+.mt-cart-empty .mt-cart-empty__btn { display: inline-flex; width: auto; padding: 0 1.5rem; min-height: 48px; }
+
+/* Handy-Kassenstreifen */
+.mt-cart-bar { display: none; }
+@media (max-width: 991.98px) {
+  .mt-cart-bar { position: fixed; inset: auto 0 0 0; z-index: 1030; display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--mt-surface); border-top: 1px solid var(--mt-border); transition: transform .25s ease; }
+  .mt-cart-bar.is-away { transform: translateY(110%); }
+  .mt-cart-bar__sum { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+  .mt-cart-bar__label { font-size: .75rem; color: var(--mt-text-muted); }
+  .mt-cart-bar__price { font-size: var(--mt-text-lg); color: var(--mt-text); }
+  .mt-cart-bar .mt-cart-bar__btn { flex: 1; min-height: 48px; }
+  body:has(.mt-cart-bar) { padding-bottom: 5rem; }
+  body:has(mgd-barrierefrei) .mt-cart-bar { padding-left: 5.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mt-cart-bar { transition: none; } }
