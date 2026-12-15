@@ -1,15 +1,24 @@
 // Kaufkasten Artikelseite: Gesamt = Preis x Menge, Liefertermin aus Werktagen (ohne Sa/So), Handy-Leiste weg wenn echter Knopf sichtbar
 (function () {
   'use strict';
-  var box = document.querySelector('[data-mt-buybox]');
-  if (!box) { return; }
+  var BUY = '.buy-widget-container .btn-buy, form .btn-buy, button[name="inWarenkorb"]:not(.btn-hidden), button[name="add-to-cart"], .single_add_to_cart_button';
+  var watcher = null;
+  // JTL laedt den Kaufbereich nach Variantenwahl per Ajax neu > dann neu starten (MutationObserver unten)
+  var init = function (box) {
+  if (!box || box.getAttribute('data-mt-ready')) { return; }
+  box.setAttribute('data-mt-ready', '1');
   // Shopware: lineItems[..][quantity], JTL: anzahl, Woo: quantity
   var QTY = /(\[quantity\]|^anzahl|^quantity)$/;
   var scope = box.closest('.product-detail-buy, #buy_form, form') || document;
   var out = box.querySelector('[data-mt-total]');
   // Preis + Format immer frisch lesen, Woo-Varianten aendern beides (Event mt:refresh)
   var cents = function () { return parseInt(box.getAttribute('data-price'), 10) || 0; };
-  var money = function () { return box.getAttribute('data-money') || ''; };
+  // JTL liefert Preise mit &euro; > als Text entschluesseln (textarea, kein HTML ins DOM)
+  var money = function () {
+    var t = document.createElement('textarea');
+    t.innerHTML = box.getAttribute('data-money') || '';
+    return t.value;
+  };
   // Waehrungsformat vom Shop: nur die Zahl tauschen, Zeichen + Abstand bleiben
   var fmt = function (c) {
     var mo = money();
@@ -55,13 +64,31 @@
     }
   }
   var bar = document.querySelector('[data-mt-sticky-bar]');
-  var btn = scope.querySelector('.buy-widget-container .btn-buy, form .btn-buy, button[name="inWarenkorb"], button[name="add-to-cart"], .single_add_to_cart_button');
+  var btn = scope.querySelector(BUY);
   if (bar && btn) {
-    bar.querySelector('[data-mt-sticky-buy]').addEventListener('click', function () { btn.click(); });
+    // Klick nur einmal je Leiste binden, Knopf erst beim Klick suchen (nach Ajax ist es ein neuer)
+    if (!bar.getAttribute('data-mt-ready')) {
+      bar.setAttribute('data-mt-ready', '1');
+      bar.querySelector('[data-mt-sticky-buy]').addEventListener('click', function () {
+        var b = document.querySelector('[data-mt-buybox]');
+        var f = b && b.closest('.product-detail-buy, #buy_form, form');
+        var real = f ? f.querySelector(BUY) : null;
+        if (real) { real.click(); }
+      });
+    }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { bar.classList.toggle('is-away', e[0].isIntersecting); }).observe(btn);
+      if (watcher) { watcher.disconnect(); }
+      watcher = new IntersectionObserver(function (e) { bar.classList.toggle('is-away', e[0].isIntersecting); });
+      watcher.observe(btn);
     }
   } else if (bar) {
     bar.remove();
+  }
+  };
+  init(document.querySelector('[data-mt-buybox]'));
+  if ('MutationObserver' in window) {
+    new MutationObserver(function () {
+      init(document.querySelector('[data-mt-buybox]:not([data-mt-ready])'));
+    }).observe(document.body, { childList: true, subtree: true });
   }
 })();

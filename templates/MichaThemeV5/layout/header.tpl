@@ -22,7 +22,7 @@
     {/if}
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-theme.js" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.js" defer></script>
-    {if $nSeitenTyp === $smarty.const.PAGE_ARTIKEL}<script src="{$ShopURL}/{$currentTemplateDir}mt/mt-buybox.js?v=258" defer></script>{/if}
+    {if $nSeitenTyp === $smarty.const.PAGE_ARTIKEL}<script src="{$ShopURL}/{$currentTemplateDir}mt/mt-buybox.js?v=258b" defer></script>{/if}
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.js?v=64cf5b358e18" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-content-contrast.js?v=4d7b779ea512" defer></script>
     {* Glocke: Skript nur mit aktivem Plugin und gewählter Platzierung *}
