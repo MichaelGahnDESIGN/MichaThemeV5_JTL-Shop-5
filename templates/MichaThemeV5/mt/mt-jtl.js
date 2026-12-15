@@ -87,8 +87,12 @@
 // JTL: Textbereiche von Seiten, AGB, Widerruf und Blog fuer das Lese-Layout markieren (NOVA hat dafuer keine eigene Vorlage)
 (function () {
   'use strict';
+  // Inhalt in ein eigenes inneres div, damit der Lese-Rahmen innerhalb des NOVA-Containers sitzt (buendig mit dem Titel)
   document.querySelectorAll('#content .link-content, #tos > .container, #tos > .container-fluid, #revocation-instruction > .container, #revocation-instruction > .container-fluid, .blog-details [itemprop="articleBody"]').forEach(function (el) {
-    el.setAttribute('data-mt-prose', '');
+    var inner = document.createElement('div');
+    inner.setAttribute('data-mt-prose', '');
+    while (el.firstChild) { inner.appendChild(el.firstChild); }
+    el.appendChild(inner);
   });
 })();
 

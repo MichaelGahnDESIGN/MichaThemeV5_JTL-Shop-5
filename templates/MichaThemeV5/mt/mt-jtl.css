@@ -665,9 +665,10 @@ body #footer #footer-boxes a.dropdown-toggle { color: var(--mt-text); font-weigh
 .mt-404__popular h2 { font-size: 1.25rem; margin: 0 0 1rem; }
 .mt-read--auto { margin-inline: 0; }
 .mt-read--auto > .mt-prose { max-width: 70ch; margin-top: 0; }
-/* JTL: NOVA-Container im Lese-Rahmen nicht doppelt einruecken */
-body #content .mt-read--auto { max-width: calc(70ch + 17rem + 2rem); margin-inline: auto; padding-inline: 1rem; }
-body #content .mt-read--auto > .container, body #content .mt-read--auto > .container-fluid, body #content .mt-read--auto > .link-content { max-width: 70ch; margin: 0; padding: 0; }
+/* JTL: Lese-Rahmen sitzt im NOVA-Container, etwas Luft unter dem Titel */
+body #content .mt-read--auto { padding-top: 1rem; }
+/* 404: JTL-Fehlermeldung steht schon als Titel da, nicht doppelt zeigen */
+.alert[data-key="pageNotFound"] { display: none; }
 /* 404: eigene Kopfzeile, NOVA-Titel ausblenden; Sitemap darunter bleibt */
 body:has(#page-not-found) .index-heading-wrapper { display: none; }
 .mt-404__search { display: flex; gap: .5rem; }
