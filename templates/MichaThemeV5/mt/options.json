@@ -384,6 +384,15 @@
             "help": ""
         },
         {
+            "id": "footer_payment_list",
+            "group": "footer",
+            "type": "text",
+            "mode": "simple",
+            "label": "Zahlungsarten",
+            "default": "",
+            "help": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet."
+        },
+        {
             "id": "footer_trust",
             "group": "footer",
             "type": "toggle",

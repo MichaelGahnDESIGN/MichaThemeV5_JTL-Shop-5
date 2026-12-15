@@ -1,16 +1,25 @@
 {extends file="{$parentTemplateDir}layout/footer.tpl"}
 
-{block name='layout-footer' prepend}
+{* Vertrauens-Zeile oben im Footer (vorher ueber dem Footer als Kaesten) *}
+{block name='layout-footer-boxes' prepend}
     {if $Einstellungen.template.mt_footer.mt_footer_trust === 'Y'}
         {assign var='mtTrust' value=[]}
         {foreach from=['mt_trust_1', 'mt_trust_2', 'mt_trust_3'] item=k}
             {if $Einstellungen.template.mt_footer.$k !== ''}{append var='mtTrust' value=$Einstellungen.template.mt_footer.$k}{/if}
         {/foreach}
         {if $mtTrust|count > 0}
-            <section class="container mt-section" aria-label="Unsere Versprechen">
+            <section class="mt-ftrust" aria-label="Unsere Versprechen">
                 <ul class="mt-trust">{foreach $mtTrust as $t}<li>{$t|escape:'html'}</li>{/foreach}</ul>
             </section>
         {/if}
+    {/if}
+{/block}
+
+{* Zahlungsarten als schlichte Schilder neben dem MwSt.-Hinweis - Liste aus den Template-Einstellungen, leer = aus *}
+{block name='footer-vat-notice' append}
+    {if $Einstellungen.template.mt_footer.mt_footer_payment === 'Y' && !empty($Einstellungen.template.mt_footer.mt_footer_payment_list)}
+        {assign var='mtPay' value=','|explode:$Einstellungen.template.mt_footer.mt_footer_payment_list}
+        <ul class="mt-pay" aria-label="Zahlungsarten">{foreach $mtPay as $p}{assign var='mtP' value=$p|regex_replace:'/^\s+|\s+$/u':''}{if $mtP !== '' && $p@iteration <= 12}<li>{$mtP|escape:'html'}</li>{/if}{/foreach}</ul>
     {/if}
 {/block}
 

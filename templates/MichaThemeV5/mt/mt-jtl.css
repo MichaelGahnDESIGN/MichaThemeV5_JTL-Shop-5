@@ -586,3 +586,31 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
 #account .table-hover tbody tr:hover, .account-data-item .table-hover tbody tr:hover { background: color-mix(in srgb, var(--mt-text) 5%, transparent); }
 #account .table td, #account .table th, .account-data-item .table td { border-color: var(--mt-border); }
 #account .badge, .account-orders .badge { border: 1px solid var(--mt-border-strong); border-radius: 999px; background: transparent; color: var(--mt-text); font-weight: 400; }
+
+/* Footer 2.5.14 - ruhige Flaeche, Vertrauens-Zeile, Spalten, Zahlungsarten als Schilder. Keine Streifen, keine Karten */
+#footer { padding-top: 0; }
+/* Vertrauens-Zeile: eine Zeile mit feinen Trennlinien statt einzelner Kaesten */
+#footer .mt-ftrust { margin: 0 0 2rem; border-bottom: 1px solid var(--mt-border); }
+#footer .mt-ftrust .mt-trust { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0; }
+#footer .mt-ftrust .mt-trust li { display: flex; align-items: center; gap: .625rem; padding: 1rem 1.25rem; border: 0; border-radius: 0; background: none; font-weight: 700; font-size: var(--mt-text-sm); }
+#footer .mt-ftrust .mt-trust li + li { border-left: 1px solid var(--mt-border); }
+#footer .mt-ftrust .mt-trust li::before { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* Spalten: Ueberschrift fett, Links ruhig grau, beim Drueberfahren Textfarbe */
+#footer #footer-boxes .productlist-filter-headline, #footer #footer-boxes .box-title { font-weight: 700; font-size: 1rem; margin-bottom: .75rem; color: var(--mt-text); }
+body #footer #footer-boxes a:not(.btn), body #footer #footer-boxes .nav-link { color: var(--mt-text-muted); padding-left: 0; }
+body #footer #footer-boxes a:not(.btn):hover, body #footer #footer-boxes a:not(.btn):focus-visible { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; }
+/* Handy: aufklappbare Ueberschriften bleiben in Textfarbe und fett */
+body #footer #footer-boxes a.dropdown-toggle { color: var(--mt-text); font-weight: 700; text-decoration: none; }
+/* MwSt.-Hinweis links, Zahlungsarten rechts, in einer schmalen Zeile */
+#footer .footnote-vat { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1rem; margin-top: 1rem; border-top: 1px solid var(--mt-border); color: var(--mt-text-muted); }
+.mt-pay { display: flex; flex-wrap: wrap; gap: .375rem; list-style: none; margin: 0; padding: 0; }
+.mt-pay li { display: inline-flex; align-items: center; min-height: 28px; padding: 0 .625rem; border: 1px solid var(--mt-border); border-radius: 6px; background: var(--mt-bg); color: var(--mt-text); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+#copyright { margin-top: 0; font-size: var(--mt-text-sm); }
+/* Handy: Vertrauens-Hinweise untereinander, Platz fuer den Barrierefrei-Knopf */
+@media (max-width: 767.98px) {
+  #footer .mt-ftrust { margin-inline: calc(var(--bs-gutter-x, 1rem) * -.5); }
+  #footer .mt-ftrust .mt-trust { grid-template-columns: minmax(0, 1fr); }
+  #footer .mt-ftrust .mt-trust li + li { border-left: 0; border-top: 1px solid var(--mt-border); }
+  #footer .footnote-vat { flex-direction: column-reverse; align-items: flex-start; }
+  #copyright { padding-bottom: 5rem; }
+}

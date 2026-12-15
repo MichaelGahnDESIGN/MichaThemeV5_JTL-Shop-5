@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "version": "2.5.13",
+    "version": "2.5.14",
     "edition": "free",
     "platform": "jtl",
     "groups": [
@@ -421,6 +421,16 @@
             "help": "",
             "default": true,
             "section": "mt_footer"
+        },
+        {
+            "id": "footer_payment_list",
+            "key": "mt_footer_payment_list",
+            "group": "footer",
+            "type": "text",
+            "mode": "simple",
+            "label": "Zahlungsarten",
+            "help": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.",
+            "default": ""
         },
         {
             "id": "footer_trust",
