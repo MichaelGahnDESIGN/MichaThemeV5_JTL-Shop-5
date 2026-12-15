@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.11] - 2026-12-15
+
+- Kategorieseite: großer Titel, Unterkategorien als wischbare Pillen mit Bild, runde Seitenzahlen (aktuelle Seite in Textfarbe), Preis-Regler schwarz-weiß statt NOVA-Gelb.
+
 ## [2.5.10] - 2026-12-15
 
 - Produktgalerie: runde Pfeile im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier, am Handy schmale Punkte.
