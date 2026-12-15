@@ -23,7 +23,7 @@
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-theme.js" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.js" defer></script>
     {if in_array($nSeitenTyp, [$smarty.const.PAGE_ARTIKEL, $smarty.const.PAGE_WARENKORB, $smarty.const.PAGE_MEINKONTO, $smarty.const.PAGE_LOGIN, $smarty.const.PAGE_REGISTRIERUNG, $smarty.const.PAGE_PASSWORTVERGESSEN], true)}<script src="{$ShopURL}/{$currentTemplateDir}mt/mt-buybox.js?v=2515" defer></script>{/if}
-    <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.js?v=64cf5b358e18" defer></script>
+    <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.js?v=8b151335e0cb" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-content-contrast.js?v=4d7b779ea512" defer></script>
     {* Glocke: Skript nur mit aktivem Plugin und gewählter Platzierung *}
     {if $mtNotificationsAvailable === true && ($Einstellungen.template.mt_notification.mt_notification_placement|default:'none') !== 'none'}

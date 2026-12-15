@@ -614,3 +614,64 @@ body #footer #footer-boxes a.dropdown-toggle { color: var(--mt-text); font-weigh
   #footer .footnote-vat { flex-direction: column-reverse; align-items: flex-start; }
   #copyright { padding-bottom: 5rem; }
 }
+
+/* Inhaltsseiten (JTL) - Lese-Layout, Liste "Auf dieser Seite", 404 ohne Sackgasse. Keine Streifen, keine Karten */
+.mt-read { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: start; }
+.mt-read--toc { grid-template-columns: minmax(0, 1fr) 14rem; max-width: calc(70ch + 17rem); }
+.mt-read__main { max-width: 70ch; }
+.mt-read__title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; }
+.mt-read__meta { color: var(--mt-text-muted); font-size: var(--mt-text-sm); margin: 0 0 1.5rem; }
+.mt-read__media { margin: 0 0 2rem; }
+.mt-read__media img { display: block; width: 100%; height: auto; border-radius: var(--mt-r-lg, 12px); }
+.mt-prose { font-size: 1.0625rem; line-height: 1.7; margin-top: 1.25rem; }
+.mt-prose > * + * { margin-top: 1.1em; }
+.mt-prose > :first-child { margin-top: 0; }
+.mt-prose h2 { font-size: 1.5rem; line-height: 1.25; margin: 2.2em 0 .5em; scroll-margin-top: 7rem; }
+.mt-prose h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.8em 0 .4em; }
+.mt-prose p, .mt-prose ul, .mt-prose ol { margin-bottom: 0; }
+.mt-prose ul, .mt-prose ol { padding-left: 1.4em; }
+.mt-prose li + li { margin-top: .35em; }
+.mt-prose a { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mt-prose a:hover { text-decoration-thickness: 2px; }
+.mt-prose blockquote { margin: 1.6em 0; padding: 0 0 0 1.25rem; border: 0; font-size: 1.25rem; line-height: 1.5; font-style: italic; color: var(--mt-text); }
+.mt-prose img { max-width: 100%; height: auto; border-radius: var(--mt-r-lg, 12px); }
+.mt-prose hr { border: 0; border-top: 1px solid var(--mt-border); margin: 2.5em 0; }
+.mt-table-scroll { overflow-x: auto; }
+.mt-prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.mt-prose th, .mt-prose td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--mt-border); vertical-align: top; }
+.mt-prose th { font-weight: 700; }
+.mt-toc { position: sticky; top: 7rem; font-size: var(--mt-text-sm); }
+.mt-toc__title { font-weight: 700; margin: 0 0 .5rem; }
+.mt-toc ul { list-style: none; margin: 0; padding: 0; }
+.mt-toc a { display: block; padding: .3rem 0; color: var(--mt-text-muted); text-decoration: none; line-height: 1.35; }
+.mt-toc a:hover, .mt-toc a[aria-current] { color: var(--mt-text); }
+.mt-toc a[aria-current] { font-weight: 700; }
+@media (max-width: 960px) {
+  .mt-read--toc { grid-template-columns: minmax(0, 1fr); }
+  .mt-toc { display: none; }
+}
+/* 404 */
+.mt-404 { text-align: center; padding-block: clamp(2.5rem, 8vw, 5rem) 3rem; }
+.mt-404__num { font-size: clamp(4.5rem, 14vw, 8rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--mt-border); margin: 0; }
+.mt-404 h1 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); margin: .5rem 0 .5rem; }
+.mt-404__text { color: var(--mt-text-muted); max-width: 44ch; margin: 0 auto 1.5rem; }
+.mt-404__search { max-width: 34rem; margin: 0 auto 1.25rem; }
+.mt-404__cats ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.mt-404__cats a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--mt-border); border-radius: 999px; color: var(--mt-text); text-decoration: none; }
+.mt-404__cats a:hover { border-color: var(--mt-text); }
+.mt-404 .mt-btn--ghost { border: 1px solid var(--mt-text); color: var(--mt-text); border-radius: 999px; }
+.mt-404 .mt-btn--ghost:hover { background: var(--mt-text); color: var(--mt-bg); }
+.mt-404__popular { margin-top: 3rem; text-align: left; }
+.mt-404__popular h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+.mt-read--auto { margin-inline: 0; }
+.mt-read--auto > .mt-prose { max-width: 70ch; margin-top: 0; }
+/* JTL: NOVA-Container im Lese-Rahmen nicht doppelt einruecken */
+body #content .mt-read--auto { max-width: calc(70ch + 17rem + 2rem); margin-inline: auto; padding-inline: 1rem; }
+body #content .mt-read--auto > .container, body #content .mt-read--auto > .container-fluid, body #content .mt-read--auto > .link-content { max-width: 70ch; margin: 0; padding: 0; }
+/* 404: eigene Kopfzeile, NOVA-Titel ausblenden; Sitemap darunter bleibt */
+body:has(#page-not-found) .index-heading-wrapper { display: none; }
+.mt-404__search { display: flex; gap: .5rem; }
+.mt-404__search .form-control { flex: 1; min-height: 44px; border-radius: 999px; padding-inline: 1.1rem; }
+.mt-404__search .btn { border-radius: 999px; min-height: 44px; padding-inline: 1.25rem; }
+.mt-404__home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--mt-text); border-radius: 999px; color: var(--mt-text); font-weight: 700; text-decoration: none; }
+.mt-404__home:hover { background: var(--mt-text); color: var(--mt-bg); text-decoration: none; }

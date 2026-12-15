@@ -83,3 +83,70 @@
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 }());
+
+// JTL: Textbereiche von Seiten, AGB, Widerruf und Blog fuer das Lese-Layout markieren (NOVA hat dafuer keine eigene Vorlage)
+(function () {
+  'use strict';
+  document.querySelectorAll('#content .link-content, #tos > .container, #tos > .container-fluid, #revocation-instruction > .container, #revocation-instruction > .container-fluid, .blog-details [itemprop="articleBody"]').forEach(function (el) {
+    el.setAttribute('data-mt-prose', '');
+  });
+})();
+
+// Lese-Layout: Tabellen wischbar, ab 4 Zwischenueberschriften die Liste "Auf dieser Seite" (laeuft beim Lesen mit)
+(function () {
+  'use strict';
+  var MIN = 4;
+  document.querySelectorAll('[data-mt-prose]').forEach(function (prose) {
+    prose.querySelectorAll('table').forEach(function (t) {
+      if (t.parentElement.classList.contains('mt-table-scroll')) { return; }
+      var w = document.createElement('div');
+      w.className = 'mt-table-scroll';
+      w.tabIndex = 0;
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+    var hs = Array.prototype.filter.call(prose.querySelectorAll('h2'), function (h) { return h.textContent.trim() !== ''; });
+    if (hs.length < MIN) { return; }
+    var box = prose.closest('.mt-read');
+    if (!box) {
+      // Shopware/JTL: langer Text aus dem Seiten-Editor > selbst einrahmen, kurze Texte bleiben wie sie sind
+      box = document.createElement('div');
+      box.className = 'mt-read mt-read--auto';
+      prose.parentNode.insertBefore(box, prose);
+      box.appendChild(prose);
+      prose.classList.add('mt-prose');
+    }
+    var nav = document.createElement('nav');
+    nav.className = 'mt-toc';
+    nav.setAttribute('aria-label', prose.getAttribute('data-mt-toc-label') || (document.documentElement.lang.indexOf('de') === 0 ? 'Auf dieser Seite' : 'On this page'));
+    var title = document.createElement('p');
+    title.className = 'mt-toc__title';
+    title.textContent = nav.getAttribute('aria-label');
+    var ul = document.createElement('ul');
+    var links = [];
+    hs.forEach(function (h, i) {
+      if (!h.id) { h.id = 'mt-abschnitt-' + (i + 1); }
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      var li = document.createElement('li');
+      li.appendChild(a);
+      ul.appendChild(li);
+      links.push(a);
+    });
+    nav.appendChild(title);
+    nav.appendChild(ul);
+    box.appendChild(nav);
+    box.classList.add('mt-read--toc');
+    if (!('IntersectionObserver' in window)) { return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) { return; }
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var on = links[hs.indexOf(e.target)];
+        if (on) { on.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    hs.forEach(function (h) { io.observe(h); });
+  });
+})();
