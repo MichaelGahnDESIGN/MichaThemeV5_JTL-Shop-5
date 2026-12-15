@@ -7,31 +7,35 @@
   var QTY = /(\[quantity\]|^anzahl|^quantity)$/;
   var scope = box.closest('.product-detail-buy, #buy_form, form') || document;
   var out = box.querySelector('[data-mt-total]');
-  var cents = parseInt(box.getAttribute('data-price'), 10) || 0;
-  var money = box.getAttribute('data-money') || '';
+  // Preis + Format immer frisch lesen, Woo-Varianten aendern beides (Event mt:refresh)
+  var cents = function () { return parseInt(box.getAttribute('data-price'), 10) || 0; };
+  var money = function () { return box.getAttribute('data-money') || ''; };
   // Waehrungsformat vom Shop: nur die Zahl tauschen, Zeichen + Abstand bleiben
   var fmt = function (c) {
-    var m = money.match(/[0-9][0-9.,\s ]*[0-9]/);
-    if (!m) { return money; }
+    var mo = money();
+    var m = mo.match(/[0-9][0-9.,\s ]*[0-9]/);
+    if (!m) { return mo; }
     var dec = /,[0-9]{2}$/.test(m[0]) ? ',' : '.';
     var grp = dec === ',' ? '.' : ',';
     var v = (c / 100).toFixed(2).split('.');
-    return money.replace(m[0], v[0].replace(/\B(?=(\d{3})+(?!\d))/g, grp) + dec + v[1]);
+    return mo.replace(m[0], v[0].replace(/\B(?=(\d{3})+(?!\d))/g, grp) + dec + v[1]);
   };
   if (out) {
     var upd = function (e) {
       var t = e.target;
       if (!t || !t.name || !QTY.test(t.name)) { return; }
-      out.textContent = fmt(cents * Math.max(1, parseInt(t.value, 10) || 1));
+      out.textContent = fmt(cents() * Math.max(1, parseInt(t.value, 10) || 1));
     };
+    var reread = function () {
+      var q = scope.querySelector('input[name$="[quantity]"], input[name="anzahl"], input[name="quantity"]');
+      if (q) { upd({ target: q }); } else { out.textContent = fmt(cents()); }
+    };
+    box.addEventListener('mt:refresh', reread);
     scope.addEventListener('input', upd);
     scope.addEventListener('change', upd);
     // Plus/Minus-Knoepfe aendern den Wert per JS ohne Event > kurz nachlesen
     scope.addEventListener('click', function () {
-      setTimeout(function () {
-        var q = scope.querySelector('input[name$="[quantity]"], input[name="anzahl"], input[name="quantity"]');
-        if (q) { upd({ target: q }); }
-      }, 0);
+      setTimeout(reread, 0);
     });
   }
   var del = box.querySelector('[data-mt-delivery]');
@@ -51,7 +55,7 @@
     }
   }
   var bar = document.querySelector('[data-mt-sticky-bar]');
-  var btn = scope.querySelector('.buy-widget-container .btn-buy, form .btn-buy, button[name="inWarenkorb"], button[name="add-to-cart"]');
+  var btn = scope.querySelector('.buy-widget-container .btn-buy, form .btn-buy, button[name="inWarenkorb"], button[name="add-to-cart"], .single_add_to_cart_button');
   if (bar && btn) {
     bar.querySelector('[data-mt-sticky-buy]').addEventListener('click', function () { btn.click(); });
     if ('IntersectionObserver' in window) {
