@@ -333,9 +333,13 @@ header .nav-right .mt-notification-center { display: flex; }
 #image_wrapper.fullscreen .gallery-with-action-main, #image_wrapper.fullscreen .product-detail-image-preview-bar, #image_wrapper.fullscreen .product-detail-image-topbar, #image_wrapper .variation-image-preview { background: var(--mt-surface); border-color: var(--mt-border); }
 /* Galerie - Bild gerahmt, Pfeile als runde Glas-Knöpfe im Bild, Vorschau als klare Kacheln mit Rahmen am aktiven Bild */
 #image_wrapper #gallery .square-image .inner, #image_wrapper #gallery .product-image { border-radius: var(--mt-r-lg); }
-#image_wrapper #gallery .slick-arrow { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in srgb, var(--mt-surface) 86%, transparent); border: 1px solid var(--mt-border); box-shadow: var(--mt-shadow-md); color: var(--mt-text); opacity: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .15s ease-out, transform .15s ease-out; }
-#image_wrapper #gallery .slick-prev { left: .75rem; }
-#image_wrapper #gallery .slick-next { right: .75rem; }
+/* NOVA blendet die Pfeile am Desktop mit !important aus, darum hier ausnahmsweise auch !important */
+#image_wrapper #gallery .slick-arrow { width: 44px; height: 44px; padding: 0; display: flex !important; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in srgb, var(--mt-surface) 86%, transparent); border: 1px solid var(--mt-border); box-shadow: var(--mt-shadow-md); color: var(--mt-text); opacity: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .15s ease-out, transform .15s ease-out; }
+#image_wrapper #gallery .slick-prev.slick-arrow { left: .75rem; right: auto; }
+#image_wrapper #gallery .slick-next.slick-arrow { right: .75rem; left: auto; }
+/* NOVA schiebt die Pfeile per translate(100%) raus und schreibt "Previous/Next" rein > zurück ins Bild, nur das NOVA-Pfeilzeichen (::after) bleibt */
+#image_wrapper #gallery .slick-arrow { font-size: 0; line-height: 1; z-index: 2; transform: translateY(-50%); }
+#image_wrapper #gallery .slick-arrow::after { font-size: 1rem; color: var(--mt-text); }
 #image_wrapper #gallery:hover .slick-arrow, #image_wrapper #gallery .slick-arrow:focus-visible { opacity: 1; }
 #image_wrapper #gallery .slick-arrow:hover { background-color: color-mix(in srgb, var(--mt-surface) 86%, transparent); border-color: var(--mt-border-strong); color: var(--mt-text); transform: translateY(-50%) scale(1.06); }
 #image_wrapper #gallery .slick-arrow.slick-disabled { visibility: hidden; }
