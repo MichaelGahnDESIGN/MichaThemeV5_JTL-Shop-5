@@ -556,3 +556,33 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
   body:has(mgd-barrierefrei) .mt-cart-bar { padding-left: 5.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .mt-cart-bar { transition: none; } }
+
+/* Konto + Login 2.5.13 - Anmelden links, Neu hier rechts, große Felder, ruhige Karten. Nur Aussehen, Abläufe bleiben */
+.mt-login { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-bottom: 2rem; }
+@media (min-width: 992px) { .mt-login { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; } }
+.mt-login .login-form > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+.mt-login .login-form legend { font-size: 1.25rem; font-weight: 700; border: 0; }
+.mt-login .register-wrapper { display: none; }
+.mt-login .resetpw-wrapper { display: block; margin-top: .75rem; }
+.mt-login .resetpw-wrapper .resetpw { color: var(--mt-text-muted); }
+.mt-login__new { padding: clamp(1rem, 3vw, 1.75rem); border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+.mt-login__new ul { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--mt-text-muted); }
+.mt-login__new li { margin-bottom: .35rem; }
+#login_form .form-control, .account-data-item .form-control, #content form.jtl-validate .form-control { min-height: 48px; border-radius: var(--mt-r); }
+/* Anmelden in Textfarbe, Neu-Knopf als Umriss */
+#login_form .login-form-submit .btn-primary { min-height: 48px; border: 1px solid var(--mt-text); border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-weight: 700; }
+#login_form .login-form-submit .btn-primary:hover, #login_form .login-form-submit .btn-primary:focus-visible { background: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); border-color: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); color: var(--mt-bg); }
+.mt-login__new .mt-login__reg { min-height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--mt-text); border-radius: 999px; background: transparent; color: var(--mt-text); font-weight: 700; }
+.mt-login__new .mt-login__reg:hover { background: var(--mt-surface); color: var(--mt-text); }
+/* Augen-Knopf am Passwort */
+.mt-pw { position: relative; }
+.mt-pw > input[data-mt-pw] { padding-right: 3rem; }
+.mt-pw__btn { position: absolute; right: .25rem; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--mt-text-muted); cursor: pointer; z-index: 3; }
+.mt-pw__btn:hover, .mt-pw__btn[aria-pressed="true"] { color: var(--mt-text); background: var(--mt-surface-2); }
+/* Konto-Übersicht: Karten als ruhige Flächen, Tabellen ruhig */
+.account-head-data { margin-bottom: 1.5rem; }
+#account .card, .account-data-item.card, .account-data-item .card { border: 0; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); box-shadow: none; }
+#account .card-header, .account-data-item .card-header { border: 0; background: transparent; }
+#account .table-hover tbody tr:hover, .account-data-item .table-hover tbody tr:hover { background: color-mix(in srgb, var(--mt-text) 5%, transparent); }
+#account .table td, #account .table th, .account-data-item .table td { border-color: var(--mt-border); }
+#account .badge, .account-orders .badge { border: 1px solid var(--mt-border-strong); border-radius: 999px; background: transparent; color: var(--mt-text); font-weight: 400; }

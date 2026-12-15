@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.13] - 2026-12-15
+
+- Konto und Login: Anmelden links, „Neu hier?“ mit drei Vorteilen und „Jetzt registrieren“ rechts auf ruhiger Fläche, große Felder, „Anmelden“ in Textfarbe, Augen-Knopf zum Anzeigen des Passworts (auch im Kopf-Menü und bei der Registrierung), Konto-Karten als ruhige Flächen. Anmeldung, Registrierung und Passwort-Regeln bleiben unverändert.
+
 ## [2.5.12] - 2026-12-15
 
 - Warenkorb: ruhige Zeilen, runde Mengenwahl und runder Entfernen-Knopf, Summe ohne Umbruch und unter dem Kopf statt darüber, „Zur Kasse“ in Textfarbe, Gewährleistung ohne Streifen, EU-Hinweis in der schmalen Summe untereinander, leerer Warenkorb als ruhiger Kasten, fester Kassen-Streifen am Handy.

@@ -112,3 +112,37 @@
   // Woo klassisch: Warenkorb wird per Ajax neu gebaut > Leiste neu beobachten
   if (window.jQuery) { window.jQuery(document.body).on('updated_cart_totals', init); }
 })();
+
+// Konto: Augen-Knopf am Passwortfeld (nur anzeigen/verbergen, Formular bleibt wie es ist)
+(function () {
+  'use strict';
+  var de = (document.documentElement.lang || 'de').toLowerCase().indexOf('de') === 0;
+  var txt = de ? ['Passwort anzeigen', 'Passwort verbergen'] : ['Show password', 'Hide password'];
+  var eye = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+  // Knopf nur daneben legen, Feld bleibt an seinem Platz (Fehlertexte haengen am Feld)
+  var place = function (input, btn) {
+    if (!input.offsetHeight) { return; }
+    btn.style.top = (input.offsetTop + (input.offsetHeight - 40) / 2) + 'px';
+  };
+  document.querySelectorAll('form input[type="password"]:not([data-mt-pw])').forEach(function (input) {
+    var box = input.parentNode;
+    input.setAttribute('data-mt-pw', '');
+    box.classList.add('mt-pw');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mt-pw__btn';
+    btn.innerHTML = eye;
+    btn.setAttribute('aria-label', txt[0]);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', txt[show ? 1 : 0]);
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    });
+    input.insertAdjacentElement('afterend', btn);
+    place(input, btn);
+    // versteckte Felder (z. B. Login im Kopf-Menue) erst beim Aufklappen messen
+    if (window.ResizeObserver) { new ResizeObserver(function () { place(input, btn); }).observe(input); }
+  });
+})();
