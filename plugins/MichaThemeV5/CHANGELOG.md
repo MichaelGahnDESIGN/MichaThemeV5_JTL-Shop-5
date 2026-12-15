@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.18] - 2026-12-16
+
+- Dunkelmodus-Feinschliff: Produktbilder liegen im Dunkeln auf einer hellgrauen Fläche mit runden Ecken und sind leicht gedimmt. Deutlicher roter Fokus-Rahmen für die Tastatur, kein weißes Aufblitzen beim Laden, dunkle Auswahllisten und Scrollbalken, Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe und Widerrufs-Knopf im Dunkeln gut lesbar. Im hellen Modus ändert sich nichts.
+
 ## [2.5.17] - 2026-12-15
 
 - Kasse: NOVA-Schrittleiste als ruhige Linie mit Nummern im Kreis und Haken in Textfarbe, Flächen statt Karten mit Kopfzeile, Versand- und Zahlarten als ruhige Zeilen, Auswahl in Textfarbe statt Rot, Fehler deutlich am Feld, Knöpfe rund in Textfarbe. Ablauf, Pflichtangaben, Rechtshinweise und Knopftext „Zahlungspflichtig bestellen“ bleiben unverändert.
