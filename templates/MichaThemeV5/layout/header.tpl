@@ -22,6 +22,7 @@
     {/if}
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-theme.js" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.js" defer></script>
+    {if $nSeitenTyp === $smarty.const.PAGE_ARTIKEL}<script src="{$ShopURL}/{$currentTemplateDir}mt/mt-buybox.js?v=258" defer></script>{/if}
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.js?v=64cf5b358e18" defer></script>
     <script src="{$ShopURL}/{$currentTemplateDir}mt/mt-content-contrast.js?v=4d7b779ea512" defer></script>
     {* Glocke: Skript nur mit aktivem Plugin und gewählter Platzierung *}
@@ -35,7 +36,7 @@
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-fonts.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-tokens.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-base.css">
-    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=257a">
+    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=258">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-header.css?v=255b">{* Header 2.6 *}
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.css">
     {if $mtNotificationsAvailable === true && ($Einstellungen.template.mt_notification.mt_notification_placement|default:'none') !== 'none'}

@@ -272,6 +272,10 @@
                 <Option Value="thumbs-left">Vorschau links</Option>
                 <Option Value="dots">Punkte</Option>
             </Setting>
+            <Setting Description="Varianten als Knöpfe statt Auswahlliste" Key="mt_variant_buttons" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
             <Setting Description="Fixierter Warenkorb-Button auf dem Handy" Key="mt_detail_sticky_cart" Type="select" Value="Y">
                 <Option Value="Y">Ja</Option>
                 <Option Value="N">Nein</Option>

@@ -436,3 +436,24 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
 .product-wrapper-product > .mt-fav-toggle--card { top: calc(100cqw * var(--mt-ratio-h) - 44px - .5rem); right: 1.5rem; }
 /* Titel immer 2 Zeilen hoch, dann stehen Preise im Slider auf einer Linie */
 .item-slider-desc { min-height: 2lh; }
+
+/* Produktseite 2.5.7 - Varianten als ruhige Knöpfe, Kaufkasten über dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
+#content .variations .swatches-text { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1rem; border: 1px solid var(--mt-border-strong, var(--mt-border)); border-radius: var(--mt-r); background: var(--mt-surface); color: var(--mt-text); font-weight: 400; box-shadow: none; }
+#content .variations .swatches-text:hover { border-color: var(--mt-text); }
+#content .variations .swatches-text.active { border: 2px solid var(--mt-text); font-weight: 700; background: var(--mt-surface); color: var(--mt-text); }
+#content .variations .swatches-text:focus-within { outline: 2px solid var(--mt-text); outline-offset: 2px; }
+#content .variations .swatches-text.swatches-sold-out,
+#content .variations .swatches-text.swatches-not-in-stock { color: var(--mt-text-subtle, var(--mt-text-muted)); text-decoration: line-through; border-style: dashed; opacity: 1; }
+#content .variations .swatches-text.swatches-sold-out::after,
+#content .variations .swatches-text.swatches-not-in-stock::after { display: none; }
+#content .variations dt { font-size: var(--mt-text-sm); color: var(--mt-text-muted); font-weight: 400; }
+.mt-buybox { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--mt-border); border-radius: var(--mt-r); background: var(--mt-surface-2); display: grid; gap: .35rem; font-size: var(--mt-text-sm); }
+.mt-buybox > div { display: flex; justify-content: space-between; gap: 1rem; }
+.mt-buybox dt { color: var(--mt-text-muted); font-weight: 400; }
+.mt-buybox dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.mt-buybox__total { padding-top: .35rem; border-top: 1px solid var(--mt-border); font-size: var(--mt-text-lg); font-weight: 700; }
+.mt-buybox__total dt { color: var(--mt-text); font-weight: 700; }
+.mt-buybox__date dd { color: var(--mt-success); font-weight: 700; }
+.mt-sticky-cart__button { min-height: 44px; }
+.mt-sticky-cart { transition: transform .2s ease-out, visibility 0s; }
+.mt-sticky-cart.is-away { transform: translateY(110%); visibility: hidden; transition: transform .2s ease-out, visibility 0s .2s; }
