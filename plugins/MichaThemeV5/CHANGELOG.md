@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.16] - 2026-12-15
+
+- Inhaltsseiten und 404: lange Texte (Seiten, AGB, Widerruf, Blog ab 4 Zwischenüberschriften) bekommen ein ruhiges Lese-Layout mit Liste „Auf dieser Seite“, Tabellen am Handy wischbar; Fehlerseite 404 mit großer Suche, Hauptkategorien als Pillen und „Zur Startseite“, die Sitemap bleibt darunter.
+
 ## [2.5.15] - 2026-12-15
 
 - Hell/Dunkel-Umschalter in den MGD-Seiten mit deutlichem aktiven Knopf: weißer Kreis mit rotem Ring (Baukasten 1.31.0).
