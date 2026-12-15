@@ -2,6 +2,12 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.8] - 2026-12-15
+
+- Produktseite: Varianten (Größe, Farbe) sind jetzt ruhige Knöpfe statt einer Auswahlliste, mindestens 44 Pixel groß. Nicht lieferbare Varianten bleiben sichtbar, aber durchgestrichen. Neue Template-Einstellung „Varianten als Knöpfe statt Auswahlliste“ (Artikelseite), Standard an.
+- Kaufkasten direkt über Menge und Kaufknopf: Preis, Versand (wird an der Kasse berechnet, mit Link zur Versandseite), Gesamt (Preis mal Menge, nicht bei Staffelpreisen oder Aufpreis-Varianten) und der voraussichtliche Liefertermin als Datum aus der Lieferzeit des Artikels.
+- Am Handy bleibt unten eine feste Kaufleiste mit Preis und Knopf. Sie klappt weg, sobald der echte Kaufknopf zu sehen ist. Schalter: „Fixierter Warenkorb-Button auf dem Handy“.
+
 ## [2.5.7] - 2026-12-15
 
 - MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).

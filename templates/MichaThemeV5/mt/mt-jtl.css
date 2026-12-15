@@ -437,7 +437,7 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
 /* Titel immer 2 Zeilen hoch, dann stehen Preise im Slider auf einer Linie */
 .item-slider-desc { min-height: 2lh; }
 
-/* Produktseite 2.5.7 - Varianten als ruhige Knöpfe, Kaufkasten über dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
+/* Produktseite 2.5.8 - Varianten als ruhige Knöpfe, Kaufkasten über dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
 #content .variations .swatches-text { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1rem; border: 1px solid var(--mt-border-strong, var(--mt-border)); border-radius: var(--mt-r); background: var(--mt-surface); color: var(--mt-text); font-weight: 400; box-shadow: none; }
 #content .variations .swatches-text:hover { border-color: var(--mt-text); }
 #content .variations .swatches-text.active { border: 2px solid var(--mt-text); font-weight: 700; background: var(--mt-surface); color: var(--mt-text); }
