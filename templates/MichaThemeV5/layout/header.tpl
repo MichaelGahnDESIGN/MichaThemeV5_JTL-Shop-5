@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-fonts.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-tokens.css">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-base.css">
-    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=69a58c9a47f3">
+    <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-jtl.css?v=257a">
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-header.css?v=255b">{* Header 2.6 *}
     <link rel="stylesheet" href="{$ShopURL}/{$currentTemplateDir}mt/mt-legal.css">
     {if $mtNotificationsAvailable === true && ($Einstellungen.template.mt_notification.mt_notification_placement|default:'none') !== 'none'}
@@ -60,5 +60,17 @@
     {/if}
     {if $mtNotificationsAvailable === true && $Einstellungen.template.mt_notification.mt_notification_placement === 'menu'}
         {include file='snippets/mt-notification-center.tpl' placement='menu'}
+    {/if}
+{/block}
+
+{* Startseite 2.5.7: Vorteils-Leiste direkt unterm Kopf, runde Kategorien oben im Inhalt (vor OPC + Slidern) *}
+{block name='layout-header-main-wrapper-starttag' prepend}
+    {if $nSeitenTyp === $smarty.const.PAGE_STARTSEITE}
+        <div class="container-fluid container-fluid-xl mt-usp-wrap">{include file='snippets/mt-home-usp.tpl'}</div>
+    {/if}
+{/block}
+{block name='layout-header-content-starttag' append}
+    {if $nSeitenTyp === $smarty.const.PAGE_STARTSEITE}
+        <div class="container-fluid container-fluid-xl">{include file='snippets/mt-home-cats.tpl'}</div>
     {/if}
 {/block}

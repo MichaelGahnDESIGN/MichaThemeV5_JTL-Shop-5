@@ -1,5 +1,12 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.6] - 2026-12-15
+
+- Neue Startseite: schmale Vorteils-Leiste direkt unter dem Kopf (Texte aus den Vertrauens-Hinweisen, nur eintragen was stimmt) und runde Hauptkategorien mit dem Bild der Kategorie.
+- Produktkarten zeigen den Lieferstatus aus den echten Artikeldaten: „Lieferbar“ nur wenn der Artikel in den Warenkorb kann und Lager da ist, dazu die Lieferzeit vom Artikel. Neue Einstellung „Lieferstatus auf der Karte zeigen“ unter Kategorie und Listing.
+- Das Herz für Favoriten sitzt jetzt auch in den Slidern unten rechts im Bild. Preise stehen in den Slidern auf einer Linie.
+- Kopfbereich: mittig nicht mehr am Rand, Suche bei „kompakt“ am Handy sichtbar.
+
 ## [2.5.5] - 2026-12-14
 
 - Neuer Kopfbereich: Logo links, große Suche in der Mitte, Symbole und Warenkorb mit Betrag rechts, Menü in eigener Zeile. Am Handy steht die Suche in voller Breite unter dem Logo.

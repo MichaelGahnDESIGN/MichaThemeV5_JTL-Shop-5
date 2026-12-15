@@ -18,3 +18,8 @@
         </p>
     {/if}
 {/block}
+
+{* Lieferstatus unter dem Preis > snippets/mt-card-stock.tpl *}
+{block name='productlist-item-box-include-guarantee-label' prepend}
+    {include file='snippets/mt-card-stock.tpl'}
+{/block}

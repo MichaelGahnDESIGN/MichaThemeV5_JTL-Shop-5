@@ -404,3 +404,35 @@ aside .nav-panel > .nav > .active > .nav-link, .productlist-filter-categories > 
 /* Inhaltsbreite - container_width, normal = NOVA Breite */
 :root[data-mt-container="narrow"] .container-fluid-xl, :root[data-mt-container="narrow"] .container { max-width: 75rem; margin-inline: auto; }
 :root[data-mt-container="wide"] .container-fluid-xl, :root[data-mt-container="wide"] .container { max-width: 120rem; margin-inline: auto; }
+
+/* Startseite 2.5.7 - schmale Vorteils-Leiste, runde Kategorien, Karte mit Lieferstatus (wie Shopify/Woo/Shopware) */
+.mt-usp { margin-block: .75rem 1.5rem; }
+.mt-usp__list { list-style: none; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2rem; padding: .6rem 1rem; background: var(--mt-surface-2); border-radius: var(--mt-r); }
+.mt-usp__item { display: flex; align-items: center; gap: .5rem; font-size: var(--mt-text-sm); color: var(--mt-text-muted); }
+.mt-usp__icon { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: var(--mt-accent-text, var(--mt-accent)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mt-tiles { margin-block: 1rem 2.5rem; }
+.mt-tiles > h2 { text-align: center; }
+.mt-tiles__grid { list-style: none; margin: 0; padding: .25rem 0; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.mt-tiles__item { flex: 0 0 auto; width: 6.5rem; scroll-snap-align: start; }
+.mt-tiles__link { display: grid; gap: .5rem; justify-items: center; text-align: center; color: var(--mt-text); text-decoration: none; }
+.mt-tiles__media { display: block; width: 6.5rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--mt-surface-2); }
+.mt-tiles__img { width: 100%; height: 100%; object-fit: cover; }
+.mt-tiles__title { font-size: var(--mt-text-sm); font-weight: 700; line-height: 1.3; }
+.mt-tiles__link:hover { color: var(--mt-text); text-decoration: none; }
+.mt-tiles__link:hover .mt-tiles__media { outline: 2px solid var(--mt-text); outline-offset: 2px; }
+.mt-tiles__link:hover .mt-tiles__title { text-decoration: underline; }
+@media (min-width: 768px) {
+  .mt-tiles__grid { justify-content: center; flex-wrap: wrap; overflow: visible; gap: 1.5rem 2rem; }
+  .mt-tiles__item, .mt-tiles__media { width: 8rem; }
+}
+/* Lieferstatus */
+.mt-card__stock { margin: .5rem 0 0; min-height: 1.4em; display: flex; align-items: center; gap: .4rem; font-size: var(--mt-text-sm); color: var(--mt-success); }
+.mt-card__dot { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; flex: none; }
+/* Slider-Karte: Herz unten rechts im Bild - cqw ist schon ohne Rand, Hoehe = Breite x Bildformat */
+:root { --mt-ratio-h: 1; }
+:root[data-mt-ratio="portrait"] { --mt-ratio-h: 1.25; }
+:root[data-mt-ratio="landscape"] { --mt-ratio-h: .75; }
+.product-wrapper-product { container-type: inline-size; }
+.product-wrapper-product > .mt-fav-toggle--card { top: calc(100cqw * var(--mt-ratio-h) - 44px - .5rem); right: 1.5rem; }
+/* Titel immer 2 Zeilen hoch, dann stehen Preise im Slider auf einer Linie */
+.item-slider-desc { min-height: 2lh; }

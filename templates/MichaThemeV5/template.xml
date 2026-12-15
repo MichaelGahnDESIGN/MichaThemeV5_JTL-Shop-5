@@ -4,7 +4,7 @@
     <Name>MichaThemeV5</Name>
     <Author>Michael Gahn DESIGN</Author>
     <URL>https://theme.michael-gahn.de</URL>
-    <Version>2.5.5</Version>
+    <Version>2.5.6</Version>
     <MinShopVersion>5.0.0</MinShopVersion>
     <Preview>preview.png</Preview>
     <Parent>NOVA</Parent>
@@ -255,6 +255,10 @@
             <Setting Description="Ausverkaufte Artikel kennzeichnen" Key="mt_soldout_display" Type="select" Value="mark">
                 <Option Value="mark">Kennzeichnen</Option>
                 <Option Value="off">Nicht kennzeichnen</Option>
+            </Setting>
+            <Setting Description="Lieferstatus auf der Karte zeigen" Key="mt_card_stock" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
             </Setting>
         </Section>
         <Section Name="Artikelseite" Key="mt_detail">
