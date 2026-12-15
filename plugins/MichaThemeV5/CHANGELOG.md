@@ -1,5 +1,10 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.7] - 2026-12-15
+
+- MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).
+- Neuer Baukasten 1.28.0: Pro-Plugins werden nur noch mit der passenden Lizenz freigeschaltet. Ein fehlgeschlagenes Update löscht beim Aufräumen keine Daten mehr.
+
 ## [2.5.6] - 2026-12-15
 
 - Neue Startseite: schmale Vorteils-Leiste direkt unter dem Kopf (Texte aus den Vertrauens-Hinweisen, nur eintragen was stimmt) und runde Hauptkategorien mit dem Bild der Kategorie.
