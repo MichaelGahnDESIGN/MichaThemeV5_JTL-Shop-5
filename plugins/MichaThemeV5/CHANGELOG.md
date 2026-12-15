@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.10] - 2026-12-15
+
+- Produktgalerie: runde Pfeile im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild statt Grauschleier, am Handy schmale Punkte.
+
 ## [2.5.9] - 2026-12-15
 
 - Behoben: „Konto verbinden“ gibt jetzt Rückmeldung. Der Bestätigen-Link öffnet einen eigenen Tab, die Plugin-Seite bleibt offen und zeigt danach ein Fenster „Erfolgreich verbunden“ (grüner Haken) oder „Upsi“ mit „Noch einmal verbinden“.
