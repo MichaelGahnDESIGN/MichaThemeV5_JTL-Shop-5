@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.20] - 2026-12-16
+
+- Neu: Einmal am Tag prüft dein Shop, ob Template- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [2.5.19] - 2026-12-16
 
 - Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools (Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten-Knöpfe, Kassen-Streifen, Schrittanzeige, Auf dieser Seite, Bildfläche im Dunkeln), ab Werk an. Siegel-Schalter blendet auch Ausverkauft aus.
