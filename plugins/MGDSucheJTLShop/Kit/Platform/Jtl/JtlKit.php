@@ -8,6 +8,7 @@ use Plugin\MGDSucheJTLShop\Kit\Install\{CurlTransport, Factory, InstallClient, J
 use Plugin\MGDSucheJTLShop\Kit\Account\{Account, AccountFiles};
 use Plugin\MGDSucheJTLShop\Kit\Catalog\{MediaCache, Recommendations};
 use Plugin\MGDSucheJTLShop\Kit\License\{CurlPost, HttpPost, LicenseClient};
+use Plugin\MGDSucheJTLShop\Kit\Config\{ConfigService, ConfigTexts};
 
 // Alle Kit-Teile für ein JTL-Plugin an einer Stelle. Baut Setup::forShop(), Tests bauen direkt
 // Zustand im Datenordner (templates_c/<plugin>_update): install.json, state.json (Update-Client), kit-*.json
@@ -15,6 +16,7 @@ final class JtlKit
 {
     public const TAB_DASHBOARD = 'Übersicht';
     public const TAB_PLUGINS = 'Weitere Plugins';
+    public const TAB_CONFIG = 'Konfiguration';
     // Kopfsatz Tab Weitere Plugins (Kit 1.22), Freigabe offen
     public const PLUGINS_INTRO = 'Entdecke weitere Plugins von Michael Gahn DESIGN für deinen Shop.';
     public const PRODUCT_RE = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
@@ -22,6 +24,11 @@ final class JtlKit
 
     private ?InstallClient $install = null;
     private bool $installBuilt = false;
+    // Tagescheck (Kit 1.25.0), nur wenn das Plugin ihn einschaltet
+    private string $integritySku = '';
+    /** @var array<string,string> */
+    private array $integrityKeys = [];
+    private string $integrityDir = '';
 
     /**
      * @param \Closure(Guard,string,array):array{html:string,deliver:?string}|null $updates baut + ruft UpdatesPage::handle()
@@ -46,6 +53,8 @@ final class JtlKit
         private readonly string $verifyDir = '',
         // Pro läuft über eigenen Reiter "Lizenzen" (Theme)
         private readonly bool $ownPro = false,
+        // wie oft das Plugin in tplugin steht (2 = Update läuft), null = nicht prüfen (Tests)
+        private readonly ?\Closure $pluginRows = null,
     ) {
         if (preg_match(self::PRODUCT_RE, $product) !== 1 || preg_match(self::VERSION_RE, $version) !== 1 || !is_dir($dataDir)) {
             throw new \InvalidArgumentException('Produkt, Version oder Datenordner ungültig.');
@@ -76,6 +85,106 @@ final class JtlKit
         return $this->install;
     }
 
+    /**
+     * Prüfsummen + Tagescheck einschalten. JTL hat keinen Cron > läuft im Backend beim Ping, höchstens 1x am Tag
+     * @param array<string,string> $keys kid => öffentlicher Schlüssel base64, fest im Plugin
+     */
+    public function setIntegrity(string $sku, array $keys, string $pluginDir): void
+    {
+        if (preg_match(\Plugin\MGDSucheJTLShop\Kit\License\ChecksumList::SKU_RE, $sku) === 1) {
+            $this->integritySku = $sku;
+            $this->integrityKeys = $keys;
+            $this->integrityDir = $pluginDir;
+        }
+    }
+
+    /**
+     * Pro-Add-ons (eigenes Plugin) fragen das freie Plugin über diese Brücke: $GLOBALS['mgd_kit_gate'][<PluginID>](<Berechtigung>): bool
+     * Namensräume sind je Plugin umgeschrieben, deshalb eine neutrale Funktion statt Klasse
+     */
+    public function publishGate(string $pluginId): void
+    {
+        if (!$this->licenseEnabled || preg_match('/^[A-Za-z0-9_]{3,60}$/D', $pluginId) !== 1) {
+            return;
+        }
+        $GLOBALS['mgd_kit_gate'][$pluginId] = fn (string $entitlement): bool => $this->license()->allows($entitlement);
+    }
+
+    // Konfiguration sichern: baut den Service erst wenn gebraucht, JTL zeichnet alle Reiter in einem Aufruf > 1x merken
+    private ?\Closure $configFactory = null;
+    private int $configPluginId = 0;
+    /** @var array<string,?ConfigPage> je Produkt, pro Request */
+    private static array $configPages = [];
+
+    /** @param \Closure():?ConfigService $factory */
+    public function setConfig(\Closure $factory, int $pluginDbId): void
+    {
+        $this->configFactory = $factory;
+        $this->configPluginId = $pluginDbId;
+    }
+
+    /** null = Plugin hat keine Konfig-Sicherung. Ein abgeschicktes Formular wird dabei genau 1x abgearbeitet */
+    public function config(): ?ConfigPage
+    {
+        if (!array_key_exists($this->product, self::$configPages)) {
+            $page = null;
+            try {
+                $svc = $this->configFactory !== null ? ($this->configFactory)() : null;
+                if ($svc instanceof ConfigService) {
+                    $page = new ConfigPage($svc, $this->guard, $this->version, saved: static fn () => self::flushCache());
+                    $page->handle((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'), $_POST, $_FILES);
+                }
+            } catch (\Throwable) {
+                $page = null;
+            }
+            self::$configPages[$this->product] = $page;
+        }
+
+        return self::$configPages[$this->product];
+    }
+
+    /** Tab "Konfiguration" */
+    public function configPage(int $menuId = 0): string
+    {
+        try {
+            $page = $this->config();
+            $body = $page !== null ? $page->render($this->pluginName, $this->configPluginId, $menuId) : '<p>' . ConfigTexts::NONE . '</p>';
+
+            return Dashboard::frame(self::TAB_CONFIG, ConfigTexts::INTRO, $body);
+        } catch (\Throwable) {
+            return Dashboard::frame(self::TAB_CONFIG, '', '<p>Die Seite konnte gerade nicht geladen werden.</p>');
+        }
+    }
+
+    // Tests
+    public static function forgetConfig(): void
+    {
+        self::$configPages = [];
+    }
+
+    private static function flushCache(): void
+    {
+        if (class_exists('\JTL\Shop') && defined('CACHING_GROUP_PLUGIN') && defined('CACHING_GROUP_TEMPLATE')) {
+            \JTL\Shop::Container()->getCache()->flushTags([constant('CACHING_GROUP_PLUGIN'), constant('CACHING_GROUP_TEMPLATE')]);
+        }
+    }
+
+    // fälliger Tagescheck, wirft nie
+    private function dailyCheck(): void
+    {
+        try {
+            if ($this->integritySku === '' || !$this->licenseEnabled) {
+                return;
+            }
+            $check = new \Plugin\MGDSucheJTLShop\Kit\License\DailyCheck($this->license(), new JsonFileStore($this->file('kit-integrity.json')),
+                $this->http ?? new CurlTransport('MGDKit/1.0 (jtl5)'), $this->integrityKeys);
+            if ($check->due()) {
+                $check->run($this->integritySku, $this->version, $this->integrityDir);
+            }
+        } catch (\Throwable) {
+        }
+    }
+
     /** Bootstrap: installed/enabled/updated > true, Backend > false (max 1x am Tag). Nie im Frontend */
     public function ping(bool $force = false): void
     {
@@ -83,14 +192,19 @@ final class JtlKit
             $this->installClient()?->ping($force);
         } catch (\Throwable) {
         }
+        $this->dailyCheck();
     }
 
     /**
-     * Bootstrap::uninstalled($deleteData): Eintrag auf der Plattform löschen (immer), Datenordner nur bei $deleteData leeren
+     * Bootstrap::uninstalled($deleteData): Eintrag auf der Plattform löschen, Datenordner nur bei $deleteData leeren
+     * Fehlgeschlagenes Update: JTL ruft das auch auf > dann gar nix anfassen
      * Wirft nie. true = Install-Client war da
      */
     public function uninstall(bool $deleteData = true): bool
     {
+        if ($this->updateRunning()) {
+            return false;
+        }
         $done = false;
         try {
             $c = $this->installClient();
@@ -117,6 +231,19 @@ final class JtlKit
         return $done;
     }
 
+    // normal deinstallieren = genau 1 Eintrag, alles andere (auch DB Fehler) > lieber behalten
+    private function updateRunning(): bool
+    {
+        if ($this->pluginRows === null) {
+            return false;
+        }
+        try {
+            return ($this->pluginRows)() !== 1;
+        } catch (\Throwable) {
+            return true;
+        }
+    }
+
     public function media(): ?MediaCache
     {
         return $this->media;
@@ -139,7 +266,15 @@ final class JtlKit
     {
         $on = $this->licenseEnabled;
 
-        return new LicenseClient($on ? ($this->post ?? new CurlPost('MGDKit/1.0 (jtl5)')) : null, new JsonFileStore($this->file('kit-license.json')), $on ? $this->domain : '', $on);
+        $client = new LicenseClient($on ? ($this->post ?? new CurlPost('MGDKit/1.0 (jtl5)')) : null, new JsonFileStore($this->file('kit-license.json')), $on ? $this->domain : '', $on);
+        if ($on && $this->integritySku !== '') {
+            // Dateien verändert > nur Pro aus
+            $state = new JsonFileStore($this->file('kit-integrity.json'));
+            $client->withIntegrity(static fn (): bool => \Plugin\MGDSucheJTLShop\Kit\License\DailyCheck::changedIn($state));
+            $client->withWatermark(\Plugin\MGDSucheJTLShop\Kit\License\Watermark::read($this->integrityDir)['hint'] ?? '');
+        }
+
+        return $client;
     }
 
     // Konto verbinden (Kit 1.20), Ausweis aus install.json

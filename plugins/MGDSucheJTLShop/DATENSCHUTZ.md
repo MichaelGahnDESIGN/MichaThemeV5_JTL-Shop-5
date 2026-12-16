@@ -53,4 +53,4 @@ Eine Lizenzprüfung und eine Feedback-Funktion wurden für dieses Plugin im Code
 
 - Speicherdauer, Protokolle und Empfänger auf theme.michael-gahn.de und github.com.
 - Speicherung von Suchanfragen durch JTL-Shop selbst.
-- Fassung 1.24 des gemeinsamen Grundbausteins: Felder an der Fassung 1.25 abgelesen, hier nicht einzeln nachgeprüft.
+- Fassung 1.31 des gemeinsamen Grundbausteins: Felder an der Fassung 1.25 abgelesen, hier nicht einzeln nachgeprüft.

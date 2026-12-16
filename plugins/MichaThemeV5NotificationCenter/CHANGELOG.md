@@ -1,5 +1,9 @@
 # Änderungen – MGD Notification Center (JTL-Shop 5)
 
+## [2.5.8] - 2026-12-16
+
+- MGD Tools auf dem aktuellen Stand: Umschalter Automatisch/Hell/Dunkel als Icons, „Konto verbinden“ bleibt im Reiter und meldet Erfolg oder Fehler, Lizenz und Anmeldung bleiben bei einem fehlgeschlagenen Update erhalten. Baukasten 1.31.0.
+
 ## [2.5.7] - 2026-12-13
 
 - Neues Design für MGD Tools: übersichtlicher Lizenz-Bereich mit „Dein Stand“. Baukasten 1.24.0.

@@ -16,7 +16,12 @@ final class Bootstrap extends Bootstrapper
     {
         parent::boot($dispatcher);
         // Konto verbinden: Domain-Prüfung /?mgd_verify=… beantworten (Baukasten 1.20)
-        Setup::answerVerify();
+        // eigenes try, darf den Shop nie umwerfen
+        try {
+            Setup::answerVerify();
+        } catch (\Throwable) {
+            // egal, Shop läuft weiter
+        }
         // Theme prüft class_exists(..., false), darum hier immer laden
         require_once __DIR__ . '/src/NotificationBridge.php';
         require_once __DIR__ . '/src/NotificationActions.php';
