@@ -62,6 +62,16 @@
             "help": "Preisangaben und Pflichttexte"
         },
         {
+            "id": "cart",
+            "label": "Warenkorb und Kasse",
+            "help": "Warenkorb und Bestellschritte"
+        },
+        {
+            "id": "content",
+            "label": "Inhaltsseiten",
+            "help": "Lange Texte wie Über uns oder FAQ"
+        },
+        {
             "id": "a11y",
             "label": "Barrierefreiheit",
             "help": "Fokus, Textgröße, Bewegung"
@@ -144,6 +154,22 @@
                 "account": "Benutzerkonto-Einstellungen"
             },
             "attr": "data-mt-mode-place"
+        },
+        {
+            "id": "dark_image_surface",
+            "group": "colors",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Ruhige Bildfläche für Produktbilder im Dunkeln",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-img-surface",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
+            ]
         },
         {
             "id": "font_body",
@@ -504,6 +530,36 @@
             "help": "Eigenes Bild verwenden, keine Stockfotos ohne Lizenz."
         },
         {
+            "id": "home_usp",
+            "group": "hero",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Vorteils-Leiste auf der Startseite",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-home-usp",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl"
+            ]
+        },
+        {
+            "id": "home_categories",
+            "group": "hero",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Runde Kategorie-Kacheln auf der Startseite",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-home-cats",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl"
+            ]
+        },
+        {
             "id": "listing_layout",
             "group": "listing",
             "type": "select",
@@ -586,6 +642,37 @@
             "attr": "data-mt-filter"
         },
         {
+            "id": "card_stock",
+            "group": "listing",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Lieferstatus auf der Produktkarte",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-card-stock",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
+            ]
+        },
+        {
+            "id": "card_delivery",
+            "group": "listing",
+            "type": "text",
+            "mode": "simple",
+            "label": "Lieferzeit-Text auf der Produktkarte (optional)",
+            "default": "",
+            "help": "Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer = kein Text.",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
+            ]
+        },
+        {
             "id": "detail_layout",
             "group": "detail",
             "type": "select",
@@ -638,6 +725,22 @@
                 "accordion": "Aufklappbar"
             },
             "attr": "data-mt-tabs"
+        },
+        {
+            "id": "variant_buttons",
+            "group": "detail",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Varianten als Knöpfe statt Auswahlliste",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-variant-btns",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
+            ]
         },
         {
             "id": "legal_price_note",
@@ -1303,7 +1406,8 @@
             "attr": "data-mt-cards",
             "platforms": [
                 "woocommerce",
-                "jtl"
+                "jtl",
+                "shopware"
             ]
         },
         {
@@ -1321,7 +1425,8 @@
             "attr": "data-mt-surface",
             "platforms": [
                 "woocommerce",
-                "jtl"
+                "jtl",
+                "shopware"
             ]
         },
         {
@@ -1340,7 +1445,55 @@
             "attr": "data-mt-container",
             "platforms": [
                 "woocommerce",
+                "jtl",
+                "shopware"
+            ]
+        },
+        {
+            "id": "cart_bar",
+            "group": "cart",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Fester Kassen-Streifen im Warenkorb am Handy",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-cartbar",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
+            ]
+        },
+        {
+            "id": "checkout_steps",
+            "group": "cart",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Schrittanzeige in der Kasse",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-checkout-steps",
+            "platforms": [
+                "woocommerce",
+                "shopware",
                 "jtl"
+            ]
+        },
+        {
+            "id": "content_toc",
+            "group": "content",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Liste „Auf dieser Seite“ bei langen Texten",
+            "default": true,
+            "help": "",
+            "attr": "data-mt-content-toc",
+            "platforms": [
+                "woocommerce",
+                "shopware",
+                "jtl",
+                "shopify"
             ]
         },
         {

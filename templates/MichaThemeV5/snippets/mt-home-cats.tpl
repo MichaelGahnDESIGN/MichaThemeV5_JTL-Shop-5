@@ -6,7 +6,7 @@
         {if $mtCat->isOrphaned() === false && $mtCatList|count < 8}{append var='mtCatList' value=$mtCat}{/if}
     {/foreach}
 {/if}
-{if $mtCatList|count >= 2}
+{if $mtCatList|count >= 2 && ($Einstellungen.template.mt_hero.mt_home_categories|default:'Y') === 'Y'}
     <section class="mt-tiles mt-tiles--round" aria-labelledby="mt-home-cats">
         <h2 id="mt-home-cats">Kategorien</h2>
         <ul class="mt-tiles__grid" role="list">

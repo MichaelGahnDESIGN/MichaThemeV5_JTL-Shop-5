@@ -1,5 +1,9 @@
 # Änderungen am Plugin MichaThemeV5 (JTL-Shop 5)
 
+## [2.5.19] - 2026-12-16
+
+- Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools (Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten-Knöpfe, Kassen-Streifen, Schrittanzeige, Auf dieser Seite, Bildfläche im Dunkeln), ab Werk an. Siegel-Schalter blendet auch Ausverkauft aus.
+
 ## [2.5.18] - 2026-12-16
 
 - Dunkelmodus-Feinschliff: Produktbilder liegen im Dunkeln auf einer hellgrauen Fläche mit runden Ecken und sind leicht gedimmt. Deutlicher roter Fokus-Rahmen für die Tastatur, kein weißes Aufblitzen beim Laden, dunkle Auswahllisten und Scrollbalken, Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe und Widerrufs-Knopf im Dunkeln gut lesbar. Im hellen Modus ändert sich nichts.

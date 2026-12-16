@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "version": "2.5.18",
+    "version": "2.5.19",
     "edition": "free",
     "platform": "jtl",
     "groups": [
@@ -63,6 +63,16 @@
             "id": "legal",
             "label": "Recht",
             "help": "Preisangaben und Pflichttexte"
+        },
+        {
+            "id": "cart",
+            "label": "Warenkorb und Kasse",
+            "help": "Warenkorb und Bestellschritte"
+        },
+        {
+            "id": "content",
+            "label": "Inhaltsseiten",
+            "help": "Lange Texte wie Über uns oder FAQ"
         },
         {
             "id": "a11y",
@@ -152,6 +162,18 @@
                 "footer": "Footer",
                 "account": "Benutzerkonto-Einstellungen"
             }
+        },
+        {
+            "id": "dark_image_surface",
+            "key": "mt_dark_image_surface",
+            "group": "colors",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Ruhige Bildfläche für Produktbilder im Dunkeln",
+            "help": "",
+            "default": true,
+            "section": "mt_colors",
+            "attr": "data-mt-img-surface"
         },
         {
             "id": "font_body",
@@ -430,7 +452,8 @@
             "mode": "simple",
             "label": "Zahlungsarten",
             "help": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.",
-            "default": ""
+            "default": "",
+            "section": "mt_footer"
         },
         {
             "id": "footer_trust",
@@ -555,6 +578,30 @@
             "section": "mt_hero"
         },
         {
+            "id": "home_usp",
+            "key": "mt_home_usp",
+            "group": "hero",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Vorteils-Leiste auf der Startseite",
+            "help": "",
+            "default": true,
+            "section": "mt_hero",
+            "attr": "data-mt-home-usp"
+        },
+        {
+            "id": "home_categories",
+            "key": "mt_home_categories",
+            "group": "hero",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Runde Kategorie-Kacheln auf der Startseite",
+            "help": "",
+            "default": true,
+            "section": "mt_hero",
+            "attr": "data-mt-home-cats"
+        },
+        {
             "id": "listing_layout",
             "key": "mt_listing_layout",
             "group": "listing",
@@ -649,6 +696,29 @@
             }
         },
         {
+            "id": "card_stock",
+            "key": "mt_card_stock",
+            "group": "listing",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Lieferstatus auf der Produktkarte",
+            "help": "",
+            "default": true,
+            "section": "mt_listing",
+            "attr": "data-mt-card-stock"
+        },
+        {
+            "id": "card_delivery",
+            "key": "mt_card_delivery",
+            "group": "listing",
+            "type": "text",
+            "mode": "simple",
+            "label": "Lieferzeit-Text auf der Produktkarte (optional)",
+            "help": "Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer = kein Text.",
+            "default": "",
+            "section": "mt_listing"
+        },
+        {
             "id": "detail_layout",
             "key": "mt_detail_layout",
             "group": "detail",
@@ -709,6 +779,18 @@
                 "tabs": "Reiter",
                 "accordion": "Aufklappbar"
             }
+        },
+        {
+            "id": "variant_buttons",
+            "key": "mt_variant_buttons",
+            "group": "detail",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Varianten als Knöpfe statt Auswahlliste",
+            "help": "",
+            "default": true,
+            "section": "mt_detail",
+            "attr": "data-mt-variant-btns"
         },
         {
             "id": "legal_price_note",
@@ -1314,6 +1396,42 @@
                 "normal": "Normal",
                 "wide": "Breit"
             }
+        },
+        {
+            "id": "cart_bar",
+            "key": "mt_cart_bar",
+            "group": "cart",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Fester Kassen-Streifen im Warenkorb am Handy",
+            "help": "",
+            "default": true,
+            "section": "mt_cart",
+            "attr": "data-mt-cartbar"
+        },
+        {
+            "id": "checkout_steps",
+            "key": "mt_checkout_steps",
+            "group": "cart",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Schrittanzeige in der Kasse",
+            "help": "",
+            "default": true,
+            "section": "mt_cart",
+            "attr": "data-mt-checkout-steps"
+        },
+        {
+            "id": "content_toc",
+            "key": "mt_content_toc",
+            "group": "content",
+            "type": "toggle",
+            "mode": "simple",
+            "label": "Liste „Auf dieser Seite“ bei langen Texten",
+            "help": "",
+            "default": true,
+            "section": "mt_content",
+            "attr": "data-mt-content-toc"
         },
         {
             "id": "legal_shipping_time",

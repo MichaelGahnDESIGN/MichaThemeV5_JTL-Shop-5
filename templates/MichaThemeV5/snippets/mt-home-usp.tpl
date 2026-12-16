@@ -1,5 +1,5 @@
-{* Vorteils-Leiste - Texte aus den Vertrauens-Hinweisen (Footer), gleicher Schalter *}
-{if $Einstellungen.template.mt_footer.mt_footer_trust === 'Y'}
+{* Vorteils-Leiste - Texte aus den Vertrauens-Hinweisen (Footer), Schalter Vorteils-Leiste (home_usp) + Vertrauens-Hinweise *}
+{if $Einstellungen.template.mt_footer.mt_footer_trust === 'Y' && ($Einstellungen.template.mt_hero.mt_home_usp|default:'Y') === 'Y'}
     {assign var='mtUsp' value=[]}
     {foreach from=['mt_trust_1', 'mt_trust_2', 'mt_trust_3'] item=k}
         {if trim($Einstellungen.template.mt_footer.$k|default:'') !== ''}{append var='mtUsp' value=trim($Einstellungen.template.mt_footer.$k)}{/if}

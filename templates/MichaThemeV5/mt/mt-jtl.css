@@ -294,7 +294,7 @@ header .nav-right .mt-notification-center { display: flex; }
 .productbox-title a:hover { color: var(--mt-accent-text); }
 .productbox-quick-actions .btn { background: var(--mt-surface); }
 .productbox-ribbon.ribbon { top: .75rem; left: .75rem; }
-:root[data-mt-badges="0"] .productbox-ribbon, :root[data-mt-badges="0"] .ribbon { display: none; }
+:root[data-mt-badges="0"] .productbox-ribbon, :root[data-mt-badges="0"] .ribbon, :root[data-mt-badges="0"] .productbox-image .mt-soldout { display: none; }
 
 /* Siegel (Ribbon): Pille, getönt, immer mit Text. 2 = Sale, 3 = Neu, 7 = Ausverkauft */
 .ribbon { padding: .15rem .65rem; border-radius: 999px; font-size: var(--mt-text-xs); font-weight: 700; line-height: 1.4; text-transform: none; box-shadow: none; border: 1px solid var(--mt-border-strong); background: var(--mt-surface-2); color: var(--mt-text-muted); }
@@ -746,14 +746,14 @@ html { background-color: var(--mt-bg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mt-focus: var(--mt-accent-text); scrollbar-color: var(--mt-border-strong) var(--mt-bg); } }
 /* Bildfläche: weiße Packshots auf hellgrauem Grund, leicht gedimmt (Token aus dem Kit, sonst Rückfallwert).
    Teilen-Plugin: Akzent aufhellen, Farbton aus den Plugin-Einstellungen bleibt. Auswahllisten dunkel, Karten-Hover als Linie statt Schatten */
-:root[data-theme="dark"] .productbox-image .square, :root[data-theme="dark"] .productbox-image .inner, :root[data-theme="dark"] #image_wrapper #gallery .square-image .inner, :root[data-theme="dark"] .cart-items-image { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
-:root[data-theme="dark"] .productbox-image img, :root[data-theme="dark"] #image_wrapper #gallery img, :root[data-theme="dark"] .cart-items-image img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+:root[data-theme="dark"]:not([data-mt-img-surface="0"]) .productbox-image .square, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .productbox-image .inner, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) #image_wrapper #gallery .square-image .inner, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .cart-items-image { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+:root[data-theme="dark"]:not([data-mt-img-surface="0"]) .productbox-image img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) #image_wrapper #gallery img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .cart-items-image img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
 :root[data-theme="dark"] .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
 :root[data-theme="dark"] select option, :root[data-theme="dark"] select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
 :root[data-theme="dark"] .productbox-hover:hover .productbox-inner { box-shadow: 0 0 0 1px var(--mt-border-strong); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .productbox-image .square, :root:not([data-theme="light"]) .productbox-image .inner, :root:not([data-theme="light"]) #image_wrapper #gallery .square-image .inner, :root:not([data-theme="light"]) .cart-items-image { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
-  :root:not([data-theme="light"]) .productbox-image img, :root:not([data-theme="light"]) #image_wrapper #gallery img, :root:not([data-theme="light"]) .cart-items-image img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+  :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .productbox-image .square, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .productbox-image .inner, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) #image_wrapper #gallery .square-image .inner, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .cart-items-image { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+  :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .productbox-image img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) #image_wrapper #gallery img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .cart-items-image img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
   :root:not([data-theme="light"]) .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
   :root:not([data-theme="light"]) select option, :root:not([data-theme="light"]) select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
   :root:not([data-theme="light"]) .productbox-hover:hover .productbox-inner { box-shadow: 0 0 0 1px var(--mt-border-strong); }
@@ -762,3 +762,6 @@ html { background-color: var(--mt-bg); }
 #footer .withdrawal-link.btn-primary, footer .withdrawal-link.btn-primary { background-color: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }
 #footer .withdrawal-link.btn-primary:hover, #footer .withdrawal-link.btn-primary:focus-visible { background-color: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); border-color: var(--mt-text); color: var(--mt-bg); }
 
+/* Einstellungen 2.5.19 - Schalter aus MGD Tools: Kassen-Streifen und Schrittleiste abschaltbar */
+:root[data-mt-cartbar="0"] .mt-cart-bar { display: none !important; }
+:root[data-mt-checkout-steps="0"] #checkout .checkout-steps { display: none; }

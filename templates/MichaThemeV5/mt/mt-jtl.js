@@ -110,7 +110,8 @@
       w.appendChild(t);
     });
     var hs = Array.prototype.filter.call(prose.querySelectorAll('h2'), function (h) { return h.textContent.trim() !== ''; });
-    if (hs.length < MIN) { return; }
+    // Schalter content_toc in MGD Tools aus > keine Liste
+    if (hs.length < MIN || document.documentElement.getAttribute('data-mt-content-toc') === '0') { return; }
     var box = prose.closest('.mt-read');
     if (!box) {
       // Shopware/JTL: langer Text aus dem Seiten-Editor > selbst einrahmen, kurze Texte bleiben wie sie sind

@@ -4,7 +4,7 @@
     <Name>MichaThemeV5</Name>
     <Author>Michael Gahn DESIGN</Author>
     <URL>https://theme.michael-gahn.de</URL>
-    <Version>2.5.18</Version>
+    <Version>2.5.19</Version>
     <MinShopVersion>5.0.0</MinShopVersion>
     <Preview>preview.png</Preview>
     <Parent>NOVA</Parent>
@@ -49,6 +49,10 @@
                 <Option Value="header">Header</Option>
                 <Option Value="footer">Footer</Option>
                 <Option Value="account">Benutzerkonto-Einstellungen</Option>
+            </Setting>
+            <Setting Description="Ruhige Bildfläche für Produktbilder im Dunkeln" Key="mt_dark_image_surface" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
             </Setting>
         </Section>
         <Section Name="Eigene Farben" Key="mt_colors_custom">
@@ -227,6 +231,14 @@
             <Setting Description="Text" Key="mt_hero_text" Type="text" Value=""/>
             <Setting Description="Button-Beschriftung" Key="mt_hero_cta_label" Type="text" Value="Jetzt entdecken"/>
             <Setting Description="Button-Ziel (Adresse)" Key="mt_hero_cta_url" Type="text" Value="/"/>
+            <Setting Description="Vorteils-Leiste auf der Startseite" Key="mt_home_usp" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
+            <Setting Description="Runde Kategorie-Kacheln auf der Startseite" Key="mt_home_categories" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
         </Section>
         <Section Name="Kategorie und Listing" Key="mt_listing">
             <Setting Description="Produktliste" Key="mt_listing_layout" Type="select" Value="grid">
@@ -253,13 +265,14 @@
                 <Option Value="sidebar">Seitenleiste</Option>
                 <Option Value="top">Oben</Option>
             </Setting>
+            <Setting Description="Lieferstatus auf der Produktkarte" Key="mt_card_stock" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
+            <Setting Description="Lieferzeit-Text auf der Produktkarte (optional)" Key="mt_card_delivery" Type="text" Value=""/>
             <Setting Description="Ausverkaufte Artikel kennzeichnen" Key="mt_soldout_display" Type="select" Value="mark">
                 <Option Value="mark">Kennzeichnen</Option>
                 <Option Value="off">Nicht kennzeichnen</Option>
-            </Setting>
-            <Setting Description="Lieferstatus auf der Karte zeigen" Key="mt_card_stock" Type="select" Value="Y">
-                <Option Value="Y">Ja</Option>
-                <Option Value="N">Nein</Option>
             </Setting>
         </Section>
         <Section Name="Artikelseite" Key="mt_detail">
@@ -273,10 +286,6 @@
                 <Option Value="thumbs-left">Vorschau links</Option>
                 <Option Value="dots">Punkte</Option>
             </Setting>
-            <Setting Description="Varianten als Knöpfe statt Auswahlliste" Key="mt_variant_buttons" Type="select" Value="Y">
-                <Option Value="Y">Ja</Option>
-                <Option Value="N">Nein</Option>
-            </Setting>
             <Setting Description="Fixierter Warenkorb-Button auf dem Handy" Key="mt_detail_sticky_cart" Type="select" Value="Y">
                 <Option Value="Y">Ja</Option>
                 <Option Value="N">Nein</Option>
@@ -284,6 +293,10 @@
             <Setting Description="Beschreibung (Experte)" Key="mt_detail_tabs" Type="select" Value="tabs">
                 <Option Value="tabs">Reiter</Option>
                 <Option Value="accordion">Aufklappbar</Option>
+            </Setting>
+            <Setting Description="Varianten als Knöpfe statt Auswahlliste" Key="mt_variant_buttons" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
             </Setting>
         </Section>
         <Section Name="Recht" Key="mt_legal">
@@ -307,6 +320,22 @@
                 <Option Value="N">Nein</Option>
             </Setting>
             <Setting Description="Adresse der Widerrufs-Seite" Key="mt_legal_withdrawal_page" Type="text" Value=""/>
+        </Section>
+        <Section Name="Warenkorb und Kasse" Key="mt_cart">
+            <Setting Description="Fester Kassen-Streifen im Warenkorb am Handy" Key="mt_cart_bar" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
+            <Setting Description="Schrittanzeige in der Kasse" Key="mt_checkout_steps" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
+        </Section>
+        <Section Name="Inhaltsseiten" Key="mt_content">
+            <Setting Description="Liste „Auf dieser Seite“ bei langen Texten" Key="mt_content_toc" Type="select" Value="Y">
+                <Option Value="Y">Ja</Option>
+                <Option Value="N">Nein</Option>
+            </Setting>
         </Section>
         <Section Name="Barrierefreiheit" Key="mt_a11y">
             <Setting Description="Fokusrahmen" Key="mt_a11y_focus" Type="select" Value="standard">
