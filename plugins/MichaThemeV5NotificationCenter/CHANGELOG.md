@@ -1,5 +1,13 @@
 # Änderungen – MGD Notification Center (JTL-Shop 5)
 
+## [2.5.10] - 2026-12-16
+
+- Aufräumen: Ein interner Entwurfstext (DATENSCHUTZ.md) liegt nicht mehr im Plugin-Paket. An den Funktionen ändert sich nichts.
+
+## [2.5.9] - 2026-12-16
+
+- Manipulationsschutz: Das Plugin vergleicht einmal am Tag seine Dateien mit dem Original. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine Mail. Es wird nichts abgeschaltet oder gelöscht. Baukasten 1.32.0.
+
 ## [2.5.8] - 2026-12-16
 
 - MGD Tools auf dem aktuellen Stand: Umschalter Automatisch/Hell/Dunkel als Icons, „Konto verbinden“ bleibt im Reiter und meldet Erfolg oder Fehler, Lizenz und Anmeldung bleiben bei einem fehlgeschlagenen Update erhalten. Baukasten 1.31.0.

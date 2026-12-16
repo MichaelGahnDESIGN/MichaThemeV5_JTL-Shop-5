@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Release-ZIP MGD Notification Center aus festem Git-Stand
 # Aufruf: tools/build-notification-zip.sh <Tag-oder-Commit> <Ausgabeordner>
+# MGD Suche baut dasselbe Skript: PL=MGDSucheJTLShop PREFIX=MGD-Suche-JTL-Shop-Plugin tools/build-notification-zip.sh ...
 set -euo pipefail
 REF="${1:?Tag oder Commit}"; OUT="${2:?Ausgabeordner}"
-PL=MichaThemeV5NotificationCenter
+PL="${PL:-MichaThemeV5NotificationCenter}"
+PREFIX="${PREFIX:-MGD-Notification-Center-JTL-Shop-Plugin}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT" "$TMP/pkg/$PL"
@@ -12,9 +14,11 @@ cd "$ROOT"
 git archive "$REF:plugins/$PL" | tar -x -C "$TMP/pkg/$PL"
 # tests gehören nicht ins Paket
 rm -rf "$TMP/pkg/$PL/tests"
+# DATENSCHUTZ.md ist noch ein Entwurf > nicht ausliefern
+rm -f "$TMP/pkg/$PL/DATENSCHUTZ.md"
 VER="$(sed -n 's#.*<Version>\([0-9.]*\)</Version>.*#\1#p' "$TMP/pkg/$PL/info.xml" | head -1)"
 [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version in info.xml fehlt" >&2; exit 1; }
-ZIP="$OUT/MGD-Notification-Center-JTL-Shop-Plugin-$VER.zip"
+ZIP="$OUT/$PREFIX-$VER.zip"
 EPOCH="$(git show -s --format=%ct "${REF}^{commit}")"
 # Unix-Rechte mit rein (Ordner 755, Dateien 644), sonst kommt beim Entpacken 700 raus
 python3 - "$TMP/pkg" "$ZIP" "$EPOCH" <<'PY'
