@@ -26,7 +26,8 @@ final class DailyCheck
      * @param array<string,string> $keys kid => öffentlicher Schlüssel base64 (fest im Plugin)
      */
     public function __construct(
-        private readonly LicenseClient $license,
+        // null = Theme/Gratis-Plugin, dann keine Lizenzfrage
+        private readonly ?LicenseClient $license,
         private readonly Store $state,
         private readonly ?Transport $http,
         private readonly array $keys,
@@ -75,33 +76,39 @@ final class DailyCheck
      * Ein Lauf. Rückgabe: Ergebnis für die Anzeige, nie eine Ausnahme
      * @return array{integrity:string,changed:list<string>,valid:bool,reason:string,checked:int,notify:bool}
      */
-    public function run(string $sku, string $version, string $pluginDir): array
+    public function run(string $sku, string $version, string $pluginDir, string $prefix = ''): array
     {
         try {
-            return $this->work($sku, $version, $pluginDir);
+            return $this->work($sku, $version, $pluginDir, $prefix);
         } catch (\Throwable) {
             return ['integrity' => self::NONE, 'changed' => [], 'valid' => false, 'reason' => 'error', 'checked' => ($this->now)(), 'notify' => false];
         }
     }
 
-    private function work(string $sku, string $version, string $dir): array
+    private function work(string $sku, string $version, string $dir, string $prefix): array
     {
         $now = ($this->now)();
         $prev = $this->state->load();
-        $this->license->refresh();
-        $st = $this->license->state();
-        $integrity = is_string($prev['integrity'] ?? null) ? $prev['integrity'] : self::NONE;
+        $st = ['valid' => true, 'reason' => 'free'];
+        if ($this->license !== null) {
+            $this->license->refresh();
+            $st = $this->license->state();
+        }
+        // nach einem Update zählt der alte Befund nicht mehr
+        $same = ($prev['version'] ?? $version) === $version;
+        $integrity = $same && is_string($prev['integrity'] ?? null) ? $prev['integrity'] : self::NONE;
         $fresh = false;
-        $changed = is_array($prev['changed'] ?? null) ? array_values(array_filter($prev['changed'], 'is_string')) : [];
+        $changed = $same && is_array($prev['changed'] ?? null) ? array_values(array_filter($prev['changed'], 'is_string')) : [];
         if (!$st['valid']) {
             // ohne gültige Lizenz gibt es nichts zu prüfen, alten Befund nicht mitschleppen
             $integrity = self::NONE;
             $changed = [];
         } else {
             $list = $this->list($sku, $version, $prev);
-            $fresh = $list !== null;
+            $scope = $list !== null && $this->license === null ? FreeIntegrity::scope($list, $prefix) : $list;
+            $fresh = $scope !== null && $scope !== [];
             if ($fresh) {
-                $changed = ChecksumList::changed($dir, $list);
+                $changed = ChecksumList::changed($dir, $scope);
                 $integrity = $changed === [] ? self::OK : self::CHANGED;
                 $prev['list'] = ['sku' => $sku, 'version' => $version, 'files' => $list];
             }
@@ -117,7 +124,7 @@ final class DailyCheck
             $notified = '';
         }
         $out = ['integrity' => $integrity, 'changed' => array_slice($changed, 0, 20), 'valid' => $st['valid'], 'reason' => $st['reason'], 'checked' => $now, 'notify' => $notify];
-        $this->state->save($out + ['list' => $prev['list'] ?? null, 'notified' => $notified]);
+        $this->state->save($out + ['list' => $prev['list'] ?? null, 'notified' => $notified, 'version' => $version]);
 
         return $out;
     }

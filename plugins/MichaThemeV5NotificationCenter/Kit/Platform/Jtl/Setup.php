@@ -57,6 +57,9 @@ final class Setup
                     static function (string $url) use (&$kit): ?string { return $kit?->installClient()?->downloadKey($url); }), media: self::media($product), verifyDir: self::verifyDir(),
                 ownPro: ($o['ownPro'] ?? false) === true, pluginRows: self::pluginRows($jtlId));
             self::config($kit, $plugin, $o, $base, $dir, $product);
+            if ($base !== '' && self::isBackend()) {
+                $kit->setFreeIntegrity($base, defined('PFAD_ROOT') ? constant('PFAD_ROOT') . 'templates' : '');
+            }
             // Pro-Add-on darf hier nachfragen (nur mit eingeschalteter Lizenz)
             $kit->publishGate($pluginId);
 

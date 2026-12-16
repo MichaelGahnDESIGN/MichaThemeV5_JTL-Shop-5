@@ -29,6 +29,10 @@ final class JtlKit
     /** @var array<string,string> */
     private array $integrityKeys = [];
     private string $integrityDir = '';
+    // Themes + Gratis-Plugins (Kit 1.32): Plugin-Ordner + templates/, Warnweg austauschbar (Tests)
+    private string $freeDir = '';
+    private string $templatesDir = '';
+    private ?\Closure $warn = null;
 
     /**
      * @param \Closure(Guard,string,array):array{html:string,deliver:?string}|null $updates baut + ruft UpdatesPage::handle()
@@ -169,10 +173,50 @@ final class JtlKit
         }
     }
 
+    /**
+     * Manipulationsschutz ohne Lizenz, macht Setup::forShop() von selbst. $warn fn(array{subject:string,body:string}): void nur für Tests
+     */
+    public function setFreeIntegrity(string $pluginDir, string $templatesDir = '', ?\Closure $warn = null): void
+    {
+        $this->freeDir = $pluginDir;
+        $this->templatesDir = $templatesDir;
+        $this->warn = $warn;
+    }
+
+    private function freeCheck(): void
+    {
+        $f = \Plugin\MichaThemeV5NotificationCenter\Kit\License\FreeIntegrity::class;
+        if ($this->freeDir === '' || !$f::applies($this->product)) {
+            return;
+        }
+        $targets = $f::targets($this->freeDir, $this->version, 'template-package', $this->templatesDir, 'template.xml');
+        $store = fn (int $i): JsonFileStore => new JsonFileStore($this->file($i === 0 ? 'kit-integrity.json' : 'kit-integrity-' . $i . '.json'));
+        $http = $this->http ?? new CurlTransport('MGDKit/1.0 (jtl5)');
+        if ((new \Plugin\MichaThemeV5NotificationCenter\Kit\License\DailyCheck(null, $store(0), $http, $f::KEYS))->due()) {
+            $r = $f::run($targets, $this->product, $this->version, $store, $http);
+            if ($r['notify']) {
+                $m = $f::message($this->pluginName, $this->domain, $this->version, $r['changed']);
+                $this->warn !== null ? ($this->warn)($m) : AdminWarn::mail($m['subject'], $m['body']);
+            }
+        }
+        foreach (array_keys($targets) as $i) {
+            $s = $store($i)->load();
+            if (($s['integrity'] ?? '') === \Plugin\MichaThemeV5NotificationCenter\Kit\License\DailyCheck::CHANGED && ($s['version'] ?? '') === $this->version) {
+                AdminWarn::notice($this->product, $this->pluginName);
+                break;
+            }
+        }
+    }
+
     // fälliger Tagescheck, wirft nie
     private function dailyCheck(): void
     {
         try {
+            if ($this->integritySku === '' && !$this->licenseEnabled) {
+                $this->freeCheck();
+
+                return;
+            }
             if ($this->integritySku === '' || !$this->licenseEnabled) {
                 return;
             }
