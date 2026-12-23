@@ -232,3 +232,10 @@ Deutschland
 Tel.: +49 (0) 151 59156639  
 E-Mail: Anfrage@Michael-Gahn.de
 <!-- /MGD-LEGAL -->
+
+
+## Lizenzvertrag und Dienste (Entwurf)
+
+Dieses Produkt ist proprietär und steht unter dem **MGD-Lizenzvertrag**: https://theme.michael-gahn.de/lizenzvertrag (ab Veröffentlichung). Updates und Support: Konto auf https://theme.michael-gahn.de, Bedingungen unter /nutzungsbedingungen. Die kostenlosen Funktionen laufen auch ohne Konto weiter.
+
+_Entwurf, anwaltlich zu prüfen._
