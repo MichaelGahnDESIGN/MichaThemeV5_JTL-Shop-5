@@ -2,6 +2,10 @@
 
 Ab 1.4.0 sind es fertige Versionen. Alle Versionen davor (bis 0.6.5) waren Pre-Alpha (frühe Testversion).
 
+## [2.5.21] - 2026-12-24
+
+- Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Hinweise zu Lizenz und Diensten. Dein Plugin läuft wie bisher ohne Konto weiter.
+
 ## [2.5.20] - 2026-12-16
 
 - Neu: Einmal am Tag prüft dein Shop, ob Template- und Plugin-Dateien noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
