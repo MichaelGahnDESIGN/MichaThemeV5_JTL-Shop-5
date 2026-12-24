@@ -10,7 +10,8 @@ Kurz gesagt:
 - Du darfst das Produkt kostenlos installieren und nutzen, privat und geschäftlich,
   in eigenen und in betreuten Kunden-Shops (Anzahl Domains laut Konto).
 - Du darfst es für den Eigengebrauch anpassen. Veränderte Fassungen weitergeben ist nicht erlaubt.
-- Kopieren, Weitergabe, Vermietung und Weiterverkauf sind nicht erlaubt.
+- Kopieren, Weitergabe (auch gewerblich), Vermietung und Weiterverkauf sind nicht erlaubt.
+  Ausnahme: Agentur-Lizenz mit domain-gebundenen Kundenschlüsseln.
 - Hinweise auf Michael Gahn DESIGN, Urheberrechtsvermerke, michael-gahn.de und
   theme.michael-gahn.de dürfen nicht entfernt oder verändert werden.
 - Updates und Support gibt es über das Konto (Nutzungsbedingungen); die kostenlosen
