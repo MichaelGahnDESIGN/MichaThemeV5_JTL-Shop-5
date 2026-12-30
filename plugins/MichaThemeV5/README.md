@@ -9,5 +9,5 @@ Das Plugin bringt das Template MichaThemeV5 in den Shop und hat eine Verwaltung 
 
 ## Datenschutz
 
-Das Plugin meldet sich höchstens einmal am Tag bei theme.michael-gahn.de. Gesendet werden nur Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID. Keine Kundendaten, keine Bestellungen.
-Die Meldung läuft nur im JTL-Admin, nie im Shop bei deinen Besuchern. Abschalten kannst du sie im Reiter „Übersicht“ beim Haken „Installation melden“. Das Plugin funktioniert dann genauso weiter.
+Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de. Gesendet werden nur Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID. Keine Kundendaten, keine Bestellungen.
+Die Meldung läuft nur im JTL-Admin, nie im Shop bei deinen Besuchern. Abschalten kannst du sie im Reiter „Übersicht“ beim Haken „Automatische Updates“. Das Plugin funktioniert dann genauso weiter.

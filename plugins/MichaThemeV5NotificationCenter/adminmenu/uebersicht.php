@@ -42,5 +42,5 @@ try {
     echo '<div class="alert alert-warning" role="alert">Dieser Bereich konnte gerade nicht geladen werden. Der Shop läuft normal weiter.</div>';
 }
 
-// Baukasten Übersicht: Info, Updates, Weitere Plugins, Installation melden
+// Baukasten Übersicht: Info, Automatische Updates, Weitere Plugins
 echo Setup::renderTab(Setup::forShop($oPlugin, array('legacyFolders' => array('mgd_notification_center_update'))), 'Übersicht');
